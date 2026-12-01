@@ -911,7 +911,54 @@
 
 
         // Product variations (Size / Finish / etc.)
-        function setupVariants(p, images) {
+        
+    function applyVariantText(p, v) {
+      var useCustom = p.variant_custom_details === 'Yes' || p.variant_custom_details === true;
+      var descEl = document.getElementById('description');
+      var detailsEl = document.getElementById('details');
+      var detailsWrap = document.getElementById('details-wrap');
+      var specsWrap = document.getElementById('specs-wrap');
+      var specsEl = document.getElementById('specs');
+      if (descEl) {
+        var d = useCustom && v && v.description ? v.description : (p.description || '');
+        descEl.textContent = d;
+      }
+      if (detailsEl && detailsWrap) {
+        var det = useCustom && v && v.details ? v.details : (p.details || '');
+        if (det) {
+          detailsEl.textContent = det;
+          detailsWrap.classList.remove('hidden');
+        } else {
+          detailsEl.textContent = '';
+          detailsWrap.classList.add('hidden');
+        }
+      }
+      if (specsEl && specsWrap) {
+        var specSource = (useCustom && v && (v.specs_text || v.specs)) ? v : p;
+        var specList = parseSpecs(specSource);
+        if (specList.length) {
+          specsEl.innerHTML = specList.map(function(s) {
+            return '<tr class="border-b border-beige-200"><td class="py-2.5 px-4 bg-beige-50 text-gray-500 font-medium w-1/3">' +
+              (s.label || '') + '</td><td class="py-2.5 px-4 text-gray-800">' + (s.value || '') + '</td></tr>';
+          }).join('');
+          specsWrap.classList.remove('hidden');
+        } else if (!(p.details || p.description)) {
+          /* keep existing if no variant specs */
+        } else if (useCustom && v && !v.specs_text && !v.specs) {
+          // fall back to product specs
+          var pl = parseSpecs(p);
+          if (pl.length) {
+            specsEl.innerHTML = pl.map(function(s) {
+              return '<tr class="border-b border-beige-200"><td class="py-2.5 px-4 bg-beige-50 text-gray-500 font-medium w-1/3">' +
+                (s.label || '') + '</td><td class="py-2.5 px-4 text-gray-800">' + (s.value || '') + '</td></tr>';
+            }).join('');
+            specsWrap.classList.remove('hidden');
+          }
+        }
+      }
+    }
+
+    function setupVariants(p, images) {
           var wrap = document.getElementById('variants-wrap');
           var attrsEl = document.getElementById('variant-attrs');
           var hintEl = document.getElementById('variant-hint');
@@ -1006,6 +1053,7 @@
             var showPrice = (v && v.price) ? v.price : (p.price || 'Price on request');
             applyPriceDisplay(priceEl, discEl, showPrice, p.discount);
             setStockText((v && v.stock) ? v.stock : (p.stock || 'In Stock'));
+            applyVariantText(p, v);
             if (v && v.image) {
               var idx = images.indexOf(v.image);
               if (idx === -1) setMainImage(v.image);
@@ -1328,6 +1376,7 @@ swatchStyle = "background-image:url('" + c.image + "')";
 
     load();
   </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0ae74e200e8d47a79f237ba25ae4de2c","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0ae74e200e8d47a79f237ba25ae4de2c","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

@@ -138,6 +138,13 @@ collections:
         widget: "string"
         required: false
         hint: "Optional. Comma-separated values"
+      - label: "Separate details per variant"
+        name: "variant_custom_details"
+        widget: "select"
+        options: ["No", "Yes"]
+        default: "No"
+        required: false
+        hint: "Default No. Turn Yes only if each size/color needs its own description, details or specs. Leave No to use the main product text for all variants."
       - label: "Variants"
         name: "variants"
         widget: "list"
@@ -153,6 +160,9 @@ collections:
           - { label: "Stock", name: "stock", widget: "select", options: ["In Stock", "Out of Stock"], default: "In Stock", required: false }
           - { label: "Variant image", name: "image", widget: "image", required: false, hint: "Optional photo when this combination is selected" }
           - { label: "Available", name: "enabled", widget: "select", options: ["Yes", "No"], default: "Yes", required: false, hint: "No = hide/disable this combination on the website" }
+          - { label: "Short description (optional)", name: "description", widget: "text", required: false, hint: "Only used when Separate details per variant = Yes. Leave empty to keep main product description." }
+          - { label: "Full details (optional)", name: "details", widget: "text", required: false, hint: "Only used when Separate details per variant = Yes." }
+          - { label: "Specs bulk (optional)", name: "specs_text", widget: "text", required: false, hint: "One per line: Label | Value. Only when Separate details per variant = Yes." }
 
       - { label: "WhatsApp Message", name: "whatsapp", widget: "string", default: "Hi, I'm interested in this product", required: false }
 
