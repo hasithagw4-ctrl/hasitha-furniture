@@ -12,7 +12,7 @@
   "details": "This solid teak 2-door wardrobe offers practical bedroom storage with a hanging section on one side and shelves plus a locking drawer on the other. Both doors have locks and silver handles. The classic panel design and crown top give a traditional look. Strong teak construction makes it durable and suitable for everyday use in Sri Lankan homes.",
   "price": "Rs. 90,000",
   "discount": "",
-  "stock": "In Stock",
+  "stock": "Out of Stock",
   "visible": "Yes",
   "featured": "No",
   "featured_position": "",
@@ -28,5 +28,14 @@
   "specs_text": "Product Type | 2-Door Wardrobe\nMaterial | Solid Teak Wood\nFinish | Natural Teak\nDoors | 2 Panel Doors with Locks\nHandles | Silver\nInternal Features | Hanging Rail, Shelves, 1 Drawer with Lock\nDimensions | Height 74 inch × Width 40 inch × Side 16 inch (approx)\nSuitable For | Bedroom\nStyle | Classic / Traditional",
   "has_colors": "No",
   "colors": [],
+  "has_variants": "No",
+  "variant_attr1_name": "Size",
+  "variant_attr1_values": "",
+  "variant_attr2_name": "Finish",
+  "variant_attr2_values": "",
+  "variant_attr3_name": "",
+  "variant_attr3_values": "",
+  "variant_custom_details": "No",
+  "variants": [],
   "whatsapp": "Hi, I'm interested in this product"
 }
