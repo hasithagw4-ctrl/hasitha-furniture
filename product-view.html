@@ -143,7 +143,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: #F3EBE0;
+      background: #ffffff;
       border-radius: 1rem;
       overflow: hidden;
     }
@@ -237,7 +237,7 @@
       border-radius: 0.75rem;
       overflow: hidden;
       border: 2px solid transparent;
-      background: #F3EBE0;
+      background: #ffffff;
       padding: 0;
     }
     #thumbs .thumb-btn.border-primary-600,
@@ -1256,10 +1256,10 @@ swatchStyle = "background-image:url('" + c.image + "')";
           document.getElementById('similar-section').classList.remove('hidden');
           document.getElementById('similar-grid').innerHTML = similar.map(item => `
             <a href="${productUrl(products, item._i)}" class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition block">
-              <div class="h-48 bg-beige-200 flex items-center justify-center overflow-hidden relative">
+              <div class="h-48 bg-white flex items-center justify-center overflow-hidden relative">
                 ${(String(item.stock||'').toLowerCase()==='out of stock') ? '<span class="oos-badge">OUT OF STOCK</span>' : ''}
                 ${item.image
-                  ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">`
+                  ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-contain">`
                   : `<span class="text-4xl opacity-40">📦</span>`}
               </div>
               <div class="p-5">

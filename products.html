@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasitha Furniture & Electronics | Alawwa</title>
+  <meta name="description" content="Looking for quality furniture & electronics? Visit Hasitha Furniture for affordable sofas, beds, TVs & home appliances.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+        tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#faf6f1',
+              100: '#f0e8dc',
+              200: '#e0d0bc',
+              300: '#c9b090',
+              400: '#a88b5c',
+              500: '#8b6b3d',
+              600: '#6f5430',
+              700: '#574226',
+              800: '#483720',
+              900: '#3D2914',
+              950: '#21160b'
+            },
+            beige: {
+              50: '#faf8f5',
+              100: '#F3EBE0',
+              200: '#e8ddd0',
+              300: '#d9c9b5',
+              400: '#c4a97e',
+              500: '#b8956a'
+            }
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    /* Lining numbers — same size as letters (Playfair old-style nums fix) */
+    .font-display,
+    .product-card-sm .meta h3,
+    .product-card-feat .meta h3 {
+      font-variant-numeric: lining-nums;
+      font-feature-settings: "lnum" 1;
+    }
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    /* Smooth fade-in animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Navbar blur */
+    
+    .nav-more { position: relative; }
+    .nav-more-btn {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      color: #F3EBE0; font-size: 0.875rem; font-weight: 500;
+      background: transparent; border: none; cursor: pointer; padding: 0;
+      font-family: inherit;
+    }
+    .nav-more-btn:hover { color: #fff; }
+    .nav-more-panel {
+      display: none;
+      position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+      margin-top: 0.85rem; min-width: 220px;
+      background: #2c1d0f; border: 1px solid rgba(243,235,224,.18);
+      border-radius: 14px; padding: 0.45rem; box-shadow: 0 16px 40px rgba(0,0,0,.4);
+      z-index: 70;
+    }
+    .nav-more.open .nav-more-panel { display: block; }
+    .nav-more-panel .nav-label {
+      display: block; padding: 0.4rem 0.85rem 0.2rem;
+      font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(243,235,224,.45); font-weight: 600;
+    }
+    .nav-more-panel a {
+      display: block; padding: 0.5rem 0.85rem; border-radius: 8px;
+      color: #F3EBE0; font-size: 0.875rem; text-decoration: none;
+    }
+    .nav-more-panel a:hover { background: rgba(243,235,224,.1); color: #fff; }
+    .nav-more-panel .nav-divider {
+      height: 1px; background: rgba(243,235,224,.12); margin: 0.35rem 0.5rem;
+    }
+
+    .nav-blur {
+      backdrop-filter: blur(12px);
+      background: rgba(61, 41, 20, 0.92);
+    }
+    
+    /* Card hover */
+    .product-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    
+    /* Category show-more: mobile 4, desktop 6 visible */
+    @media (max-width: 767px) {
+      #furniture-grid:not(.is-expanded) .cat-card:nth-child(n+5),
+      #electronics-grid:not(.is-expanded) .cat-card:nth-child(n+5) {
+        display: none;
+      }
+    }
+    @media (min-width: 768px) {
+      #furniture-grid:not(.is-expanded) .cat-card:nth-child(n+5),
+      #electronics-grid:not(.is-expanded) .cat-card:nth-child(n+5) {
+        display: none;
+      }
+    }
+    .cat-show-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 1.5rem;
+      padding: 0.65rem 1.5rem;
+      border-radius: 9999px;
+      border: 1px solid #c9b090;
+      background: #fff;
+      color: #3D2914;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .cat-show-more:hover { background: #3D2914; color: #fff; }
+    #electronics .cat-show-more {
+      border-color: rgba(255,255,255,.35);
+      background: transparent;
+      color: #fff;
+    }
+    #electronics .cat-show-more:hover { background: #fff; color: #3D2914; }
+
+    
+    /* Featured products — 2 col mobile, 3 col desktop */
+    .product-grid-featured {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    @media (min-width: 768px) {
+      .product-grid-featured {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+    }
+    .product-card-feat {
+      background: #fff;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      cursor: pointer;
+      transition: box-shadow .2s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .product-card-feat:hover { box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+    .product-card-feat .img-wrap {
+      aspect-ratio: 1;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .product-card-feat .img-wrap img {
+      width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;
+    }
+    .product-card-feat .meta {
+      padding: 0.65rem 0.75rem 0.85rem;
+    }
+    @media (min-width: 768px) {
+      .product-card-feat .meta { padding: 0.85rem 1rem 1rem; }
+    }
+    .product-card-feat .meta h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      line-height: 1.3;
+      color: #3D2914;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0 0 0.25rem;
+      font-weight: 600;
+    }
+    @media (min-width: 768px) {
+      .product-card-feat .meta h3 { font-size: 1.05rem; }
+    }
+    .product-card-feat .meta .price {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #574226;
+      margin: 0;
+    }
+    @media (min-width: 768px) {
+      .product-card-feat .meta .price { font-size: 0.95rem; }
+    }
+
+    .product-grid-compact {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (min-width: 768px) {
+      .product-grid-compact {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+    }
+    @media (min-width: 1100px) {
+      .product-grid-compact {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .oos-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 3;
+      background: #7f1d1d;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+    @media (min-width: 768px) {
+      .oos-badge { font-size: 11px; padding: 5px 10px; }
+    }
+    .product-card-sm {
+      background: #fff;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+      cursor: pointer;
+      transition: box-shadow .2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .product-card-sm:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+    .product-card-sm .img-wrap {
+      aspect-ratio: 1;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .product-card-sm .img-wrap img {
+      width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;
+    }
+    .product-card-sm .meta {
+      padding: 0.4rem 0.45rem 0.55rem;
+    }
+    .product-card-sm .meta h3 {
+      font-variant-numeric: lining-nums;
+      font-feature-settings: "lnum" 1;
+      font-size: 0.7rem;
+      line-height: 1.25;
+      color: #3D2914;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0 0 0.15rem;
+      font-weight: 500;
+    }
+    @media (min-width: 768px) {
+      .product-card-sm .meta h3 { font-size: 0.85rem; }
+      .product-card-sm .meta { padding: 0.55rem 0.65rem 0.7rem; }
+    }
+    .product-card-sm .meta .price {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #574226;
+      margin: 0;
+    }
+    @media (min-width: 768px) {
+      .product-card-sm .meta .price { font-size: 0.8rem; }
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(61, 41, 20, 0.15);
+    }
+    
+    /* Floating WhatsApp */
+    .whatsapp-float {
+      animation: pulse-soft 2.5s infinite;
+    }
+    
+    @keyframes pulse-soft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    /* Hero with nature image + walnut overlay (lighter) */
+    .hero-gradient {
+      background:
+        linear-gradient(135deg, rgba(61, 41, 20, 0.58) 0%, rgba(61, 41, 20, 0.52) 50%, rgba(72, 55, 32, 0.55) 100%),
+        url('/images/hero-bg.jpg') center center / cover no-repeat;
+    }
+    
+    /* Category image placeholder */
+    .cat-placeholder {
+      background: linear-gradient(145deg, #F3EBE0 0%, #e0d0bc 100%);
+    }
+
+    /* Featured products carousel — mobile 2, desktop 3 */
+    #featured { background: #f7f1e8; }
+    .feat-carousel-wrap {
+      position: relative;
+      max-width: 72rem;
+      margin: 0 auto;
+    }
+    .feat-viewport {
+      overflow: hidden;
+      border-radius: 1.25rem;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(61,41,20,.08);
+      padding: 0.75rem;
+    }
+    @media (min-width: 768px) {
+      .feat-viewport { padding: 1rem 1.25rem; }
+    }
+    .feat-track {
+      display: flex;
+      transition: transform 0.35s ease;
+      will-change: transform;
+    }
+    .feat-slide {
+      flex: 0 0 50%;
+      max-width: 50%;
+      padding: 0.35rem;
+      box-sizing: border-box;
+    }
+    @media (min-width: 768px) {
+      .feat-slide {
+        flex: 0 0 33.333%;
+        max-width: 33.333%;
+        padding: 0.5rem;
+      }
+    }
+    .feat-slide a {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: #faf7f2;
+      border-radius: 1rem;
+      overflow: hidden;
+      height: 100%;
+      transition: box-shadow .2s;
+    }
+    .feat-slide a:hover { box-shadow: 0 6px 18px rgba(0,0,0,.1); }
+    .feat-slide .img-wrap {
+      aspect-ratio: 1;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .feat-slide .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      padding: 0.35rem;
+    }
+    .feat-slide .meta {
+      padding: 0.55rem 0.65rem 0.75rem;
+      text-align: center;
+    }
+    .feat-slide .meta h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      line-height: 1.25;
+      color: #3D2914;
+      margin: 0 0 0.2rem;
+      font-weight: 600;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .feat-slide .meta h3 { font-size: 0.95rem; }
+    }
+    .feat-slide .meta .price {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #574226;
+      margin: 0;
+    }
+    @media (min-width: 768px) {
+      .feat-slide .meta .price { font-size: 0.9rem; }
+    }
+    .feat-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255,255,255,.95);
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+      color: #3D2914;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .feat-nav:hover { background: #fff; }
+    .feat-nav.prev { left: 0.25rem; }
+    .feat-nav.next { right: 0.25rem; }
+    @media (min-width: 768px) {
+      .feat-nav { width: 2.75rem; height: 2.75rem; }
+      .feat-nav.prev { left: -0.5rem; }
+      .feat-nav.next { right: -0.5rem; }
+    }
+    .feat-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+    }
+    .feat-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 999px;
+      background: #d4c4a8;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .feat-dot.active { background: #3D2914; width: 1.1rem; }
+
+
+    .price-was {
+      text-decoration: line-through;
+      color: #9ca3af;
+      font-weight: 500;
+      font-size: 0.95em;
+      margin-right: 0.35rem;
+    }
+    .price-now {
+      color: #b45309;
+      font-weight: 700;
+    }
+    .discount-badge, #discount {
+      font-size: 0.7rem;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+
+
+    .discount-img-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      background: #b91c1c;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      line-height: 1.2;
+      box-shadow: 0 2px 6px rgba(0,0,0,.15);
+    }
+    @media (min-width: 768px) {
+      .discount-img-badge { font-size: 11px; padding: 5px 10px; }
+    }
+  </style>
+</head>
+<body class="bg-beige-50 text-gray-800">
+
+  <!-- ========== NAVBAR ========== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        
+        <!-- Left: Hamburger (mobile) + Logo -->
+        <div class="flex items-center gap-2">
+          <button id="menuBtn" class="md:hidden text-white p-2 -ml-2" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <a href="/" class="flex items-center gap-2 group">
+            <div class="w-10 h-10 rounded-full bg-beige-300 flex items-center justify-center text-primary-900 font-display font-bold text-xl">
+              H
+            </div>
+            <div class="hidden sm:block">
+              <span class="font-display text-xl text-white tracking-wide">Hasitha</span>
+              <span class="block text-[10px] text-beige-300 tracking-widest uppercase -mt-1">Furniture & Electronics</span>
+            </div>
+          </a>
+        </div>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-6 lg:gap-8">
+          <a href="#home" class="text-beige-100 hover:text-white text-sm font-medium transition">Home</a>
+          <a href="/all-products.html" class="text-beige-100 hover:text-white text-sm font-medium transition">All Products</a>
+          <a href="/all-products.html?section=furniture" class="text-beige-100 hover:text-white text-sm font-medium transition">Furniture</a>
+          <a href="/all-products.html?section=electronics" class="text-beige-100 hover:text-white text-sm font-medium transition">Electronics</a>
+          <div class="nav-more" id="navMore">
+            <button type="button" class="nav-more-btn" id="navMoreBtn" aria-expanded="false" aria-haspopup="true">
+              More
+              <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="nav-more-panel" role="menu">
+              <span class="nav-label">Materials</span>
+              <a href="/category.html?cat=Wooden">Wooden</a>
+              <a href="/category.html?cat=Melamine">Melamine</a>
+              <a href="/category.html?cat=Steel">Steel</a>
+              <a href="/category.html?cat=Plastic%20Items">Plastic</a>
+              <div class="nav-divider"></div>
+              <span class="nav-label">Rooms</span>
+              <a href="/category.html?cat=Living%20Room">Living Room</a>
+              <a href="/category.html?cat=Bedroom">Bedroom</a>
+              <a href="/category.html?cat=Kitchen">Kitchen</a>
+              <div class="nav-divider"></div>
+              <a href="#custom">Custom</a>
+              <a href="#about">About</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right: Call button -->
+        <div class="flex items-center gap-3">
+          <a href="tel:0772216854" class="flex items-center gap-2 bg-beige-300 text-primary-900 px-3 sm:px-4 py-2 rounded-full text-sm font-semibold hover:bg-beige-200 transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+            <span class="hidden sm:inline">Call</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-primary-900 border-t border-primary-800">
+      <div class="px-4 py-4 space-y-1">
+        <a href="#home" class="block text-beige-100 py-2.5">Home</a>
+        <a href="/all-products.html" class="block text-beige-100 py-2.5">All Products</a>
+        <a href="/all-products.html?section=furniture" class="block text-beige-100 py-2.5">Furniture</a>
+        <a href="/all-products.html?section=electronics" class="block text-beige-100 py-2.5">Electronics</a>
+        <div class="border-t border-primary-800 my-2 pt-2">
+          <p class="text-[10px] tracking-widest uppercase text-beige-300/60 px-0 pb-1">Materials</p>
+          <a href="/category.html?cat=Wooden" class="block text-beige-100 py-2">Wooden</a>
+          <a href="/category.html?cat=Melamine" class="block text-beige-100 py-2">Melamine</a>
+          <a href="/category.html?cat=Steel" class="block text-beige-100 py-2">Steel</a>
+          <a href="/category.html?cat=Plastic%20Items" class="block text-beige-100 py-2">Plastic</a>
+        </div>
+        <div class="border-t border-primary-800 my-2 pt-2">
+          <p class="text-[10px] tracking-widest uppercase text-beige-300/60 px-0 pb-1">Rooms</p>
+          <a href="/category.html?cat=Living%20Room" class="block text-beige-100 py-2">Living Room</a>
+          <a href="/category.html?cat=Bedroom" class="block text-beige-100 py-2">Bedroom</a>
+          <a href="/category.html?cat=Kitchen" class="block text-beige-100 py-2">Kitchen</a>
+        </div>
+        <div class="border-t border-primary-800 my-2 pt-2">
+          <a href="#custom" class="block text-beige-100 py-2.5">Custom</a>
+          <a href="#about" class="block text-beige-100 py-2.5">About</a>
+          <a href="#contact" class="block text-beige-100 py-2.5">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="home" class="hero-gradient min-h-screen flex items-center relative overflow-hidden pt-20">
+    <!-- Decorative elements -->
+    <div class="absolute top-20 right-10 w-72 h-72 bg-beige-300/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-10 w-96 h-96 bg-primary-700/30 rounded-full blur-3xl"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+      <div class="max-w-3xl">
+        <p class="text-beige-300 text-sm tracking-[0.3em] uppercase mb-4 fade-in">Alawwa, Sri Lanka</p>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-tight mb-6 fade-in">
+          Quality Furniture<br>
+          <span class="text-beige-300">& Home Electronics</span>
+        </h1>
+        <p class="text-beige-100/80 text-lg md:text-xl max-w-xl mb-10 fade-in">
+          Transform your home with premium furniture and reliable electronics. From elegant sofas to modern appliances — everything you need under one roof.
+        </p>
+        
+        <div class="flex flex-wrap gap-4 fade-in">
+          <a href="/all-products.html?section=furniture" class="bg-beige-300 text-primary-900 px-8 py-4 rounded-full font-semibold hover:bg-beige-200 transition transform hover:scale-105">
+            Explore Furniture
+          </a>
+          <a href="https://wa.me/94772216854" target="_blank" class="border-2 border-beige-300 text-beige-300 px-8 py-4 rounded-full font-semibold hover:bg-beige-300 hover:text-primary-900 transition">
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-beige-300 animate-bounce">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+    </div>
+  </section>
+
+  <!-- ========== FURNITURE CATEGORIES ========== -->
+  
+  <!-- ========== SEARCH BAR ========== -->
+  <section class="bg-beige-50 py-6 border-b border-beige-200 sticky top-16 z-40">
+    <div class="max-w-2xl mx-auto px-4">
+      <div class="relative">
+        <input type="text" id="product-search" placeholder="Search furniture, electronics, gifts..." 
+               class="w-full px-5 py-3.5 pl-12 rounded-full border border-primary-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white shadow-sm text-sm"
+               oninput="searchProducts(this.value)">
+        <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== HOMEPAGE SLIDESHOW ========== -->
+  <section id="slideshow" class="relative bg-beige-50 py-4 md:py-6 px-4 sm:px-6 lg:px-8 hidden">
+    <div class="max-w-7xl mx-auto">
+      <div id="slide-track" class="relative w-full h-52 sm:h-64 md:h-80 lg:h-[26rem] rounded-2xl overflow-hidden shadow-md">
+        <div id="slides-container" class="absolute inset-0">
+          <div class="w-full h-full flex items-center justify-center bg-beige-200 text-gray-400 text-sm" id="slides-placeholder">
+            Add slideshow images from Admin → Homepage Slideshow
+          </div>
+        </div>
+        <!-- Arrows -->
+        <button type="button" id="slide-prev" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/80 hover:bg-white shadow flex items-center justify-center text-primary-900 hidden" aria-label="Previous">‹</button>
+        <button type="button" id="slide-next" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/80 hover:bg-white shadow flex items-center justify-center text-primary-900 hidden" aria-label="Next">›</button>
+        <!-- Dots -->
+        <div id="slide-dots" class="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10"></div>
+      </div>
+    </div>
+  </section>
+
+
+
+<!-- ========== GIFT ITEMS ========== -->
+
+  <!-- ========== FEATURED PRODUCTS CAROUSEL ========== -->
+  <section id="featured" class="hidden py-6 md:py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-4 md:mb-6">
+        <p class="text-primary-700 text-xs tracking-[0.2em] uppercase mb-1">Featured</p>
+        <h2 class="font-display text-2xl md:text-3xl text-primary-900">Featured Products</h2>
+      </div>
+      <div class="feat-carousel-wrap">
+        <button type="button" class="feat-nav prev" id="feat-prev" aria-label="Previous">‹</button>
+        <button type="button" class="feat-nav next" id="feat-next" aria-label="Next">›</button>
+        <div class="feat-viewport">
+          <div class="feat-track" id="featured-grid"></div>
+        </div>
+        <div class="feat-dots" id="feat-dots"></div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ========== DYNAMIC PRODUCTS FROM ADMIN ========== -->
+  <section id="products" class="pt-8 pb-12 md:pt-10 md:pb-16 bg-beige-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 md:mb-16">
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-primary-900">Our Collection</h2>
+        <div class="w-20 h-1 bg-primary-700 mx-auto mt-4"></div>
+      </div>
+      
+      <div id="category-filter-info" class="text-center mb-8 hidden">
+        <p class="text-primary-700 font-medium">Showing: <span id="active-category" class="font-semibold"></span></p>
+        <button onclick="showAllProducts()" class="mt-2 text-sm text-primary-600 underline hover:text-primary-800">Show All Products</button>
+      </div>
+      <div id="products-grid" class="product-grid-compact">
+        <div class="col-span-full text-center text-gray-500 py-10">Loading products...</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="furniture" class="py-20 md:py-28 bg-beige-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-primary-700 text-sm tracking-[0.25em] uppercase mb-3">Our Collection</p>
+        <h2 class="font-display text-3xl md:text-5xl text-primary-900">Furniture</h2>
+        <div class="w-20 h-1 bg-primary-700 mx-auto mt-4"></div>
+      </div>
+      
+      <div id="furniture-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Sofas'">
+          <div class="text-4xl mb-3">🛋️</div>
+          <h3 class="font-medium text-primary-900">Sofas</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Beds'">
+          <div class="text-4xl mb-3">🛏️</div>
+          <h3 class="font-medium text-primary-900">Beds</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Wardrobes'">
+          <div class="text-4xl mb-3">🚪</div>
+          <h3 class="font-medium text-primary-900">Wardrobes</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Dressing%20Tables'">
+          <div class="text-4xl mb-3">🪞</div>
+          <h3 class="font-medium text-primary-900">Dressing Tables</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Dining%20Tables'">
+          <div class="text-4xl mb-3">🪵</div>
+          <h3 class="font-medium text-primary-900">Dining Tables</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Dining%20Chairs'">
+          <div class="text-4xl mb-3">🪑</div>
+          <h3 class="font-medium text-primary-900">Dining Chairs</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Dining%20Sets'">
+          <div class="text-4xl mb-3">🍽️</div>
+          <h3 class="font-medium text-primary-900">Dining Sets</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Veranda%20Chairs'">
+          <div class="text-4xl mb-3">🏡</div>
+          <h3 class="font-medium text-primary-900">Veranda Chairs</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Office%20Furniture'">
+          <div class="text-4xl mb-3">💼</div>
+          <h3 class="font-medium text-primary-900">Office Furniture</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Mattresses'">
+          <div class="text-4xl mb-3">🛌</div>
+          <h3 class="font-medium text-primary-900">Mattresses</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Wall%20Units'">
+          <div class="text-4xl mb-3">🗄️</div>
+          <h3 class="font-medium text-primary-900">Wall Units</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Coffee%20Tables'">
+          <div class="text-4xl mb-3">☕</div>
+          <h3 class="font-medium text-primary-900">Coffee Tables</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=TV%20Stands'">
+          <div class="text-4xl mb-3">📺</div>
+          <h3 class="font-medium text-primary-900">TV Stands</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Display%20Cupboards'">
+          <div class="text-4xl mb-3">🏛️</div>
+          <h3 class="font-medium text-primary-900">Display Cupboards</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Shoe%20Racks'">
+          <div class="text-4xl mb-3">👟</div>
+          <h3 class="font-medium text-primary-900">Shoe Racks</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Drawer%20Cupboards'">
+          <div class="text-4xl mb-3">🗃️</div>
+          <h3 class="font-medium text-primary-900">Drawer Cupboards</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Desks'">
+          <div class="text-4xl mb-3">🖥️</div>
+          <h3 class="font-medium text-primary-900">Desks</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Other%20Furniture'">
+          <div class="text-4xl mb-3">📦</div>
+          <h3 class="font-medium text-primary-900">Other Furniture</h3>
+        </div>
+        
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Study'">
+          <div class="text-4xl mb-3">📚</div>
+          <h3 class="font-medium text-primary-900">Study</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Laundry'">
+          <div class="text-4xl mb-3">🧺</div>
+          <h3 class="font-medium text-primary-900">Laundry</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Baby%20Items'">
+          <div class="text-4xl mb-3">🍼</div>
+          <h3 class="font-medium text-primary-900">Baby Items</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Bathroom'">
+          <div class="text-4xl mb-3">🚿</div>
+          <h3 class="font-medium text-primary-900">Bathroom</h3>
+        </div>
+
+                <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Towel%20Racks'">
+          <div class="text-4xl mb-3">🧺</div>
+          
+        <div class="cat-card bg-white rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Cookware'">
+          <div class="text-4xl mb-3">🍳</div>
+          <h3 class="font-medium text-primary-900">Cookware</h3>
+        </div><h3 class="font-medium text-primary-900">Towel Racks</h3>
+        </div>
+<div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Melamine'">
+          <div class="text-4xl mb-3">🪵</div>
+          <h3 class="font-medium text-primary-900">Melamine</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Wooden'">
+          <div class="text-4xl mb-3">🪵</div>
+          <h3 class="font-medium text-primary-900">Wooden</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Steel'">
+          <div class="text-4xl mb-3">⚙️</div>
+          <h3 class="font-medium text-primary-900">Steel</h3>
+        </div>
+<div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Plastic%20Items'">
+          <div class="text-4xl mb-3">🧴</div>
+          <h3 class="font-medium text-primary-900">Plastic Items</h3>
+        </div>
+        <div class="cat-card bg-white rounded-2xl p-4 sm:p-6 text-center shadow-sm hover:shadow-md transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Gift%20Items'">
+          <div class="text-4xl mb-3">🎁</div>
+          <h3 class="font-medium text-primary-900">Gift Items</h3>
+        </div>
+      </div>
+      <div class="text-center">
+        <button type="button" class="cat-show-more" data-grid="furniture-grid" onclick="toggleCatGrid(this)">Show more</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ELECTRONICS ========== -->
+  <section id="electronics" class="py-20 md:py-28 bg-primary-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-beige-300 text-sm tracking-[0.25em] uppercase mb-3">Home Appliances</p>
+        <h2 class="font-display text-3xl md:text-5xl text-white">Electronics</h2>
+        <div class="w-20 h-1 bg-beige-300 mx-auto mt-4"></div>
+      </div>
+      
+      <div id="electronics-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+        
+                <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Televisions'">
+          <div class="text-4xl mb-3">📺</div>
+          <h3 class="font-medium">Televisions</h3>
+        </div>
+        
+                <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Refrigerators'">
+          <div class="text-4xl mb-3">❄️</div>
+          <h3 class="font-medium">Refrigerators</h3>
+        </div>
+        
+                <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Washing%20Machines'">
+          <div class="text-4xl mb-3">🧺</div>
+          <h3 class="font-medium">Washing Machines</h3>
+        </div>
+        
+                <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Ovens'">
+          <div class="text-4xl mb-3">🔥</div>
+          <h3 class="font-medium">Ovens</h3>
+        </div>
+        
+                <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Blenders'">
+          <div class="text-4xl mb-3">🥤</div>
+          <h3 class="font-medium">Blenders</h3>
+        </div>
+                <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Mixer%20Grinders'">
+          <div class="text-4xl mb-3">🫙</div>
+          <h3 class="font-medium">Mixer Grinders</h3>
+        </div>
+        
+                <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Kettles'">
+          <div class="text-4xl mb-3">🫖</div>
+          <h3 class="font-medium">Kettles</h3>
+        </div>
+        
+                <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Irons'">
+          <div class="text-4xl mb-3">👔</div>
+          <h3 class="font-medium">Irons</h3>
+        </div>
+        
+                <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Pressure%20Washers'">
+          <div class="text-4xl mb-3">💧</div>
+          <h3 class="font-medium">Pressure Washers</h3>
+        </div>
+        
+        
+        <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Fans'">
+          <div class="text-4xl mb-3">🌀</div>
+          <h3 class="font-medium">Fans</h3>
+        </div>
+        
+        <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Vacuum%20Cleaners'">
+          <div class="text-4xl mb-3">🧹</div>
+          <h3 class="font-medium">Vacuum Cleaners</h3>
+        </div>
+        
+        <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Rice%20Cookers'">
+          <div class="text-4xl mb-3">🍚</div>
+          <h3 class="font-medium">Rice Cookers</h3>
+        </div>
+        
+        <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Party%20Boxes'">
+          <div class="text-4xl mb-3">🔊</div>
+          <h3 class="font-medium">Party Boxes</h3>
+        </div>
+        <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Sound%20Systems%20%26%20Radios'">
+          <div class="text-4xl mb-3">📻</div>
+          <h3 class="font-medium">Sound Systems & Radios</h3>
+        </div>
+                <div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Lights%20%26%20Bulbs'">
+          <div class="text-4xl mb-3">💡</div>
+          <h3 class="font-medium">Lights & Bulbs</h3>
+        </div>
+<div class="cat-card bg-primary-800/50 rounded-2xl p-6 text-center hover:bg-primary-800 transition fade-in cursor-pointer" onclick="window.location.href='/category.html?cat=Other%20Electronics'">
+          <div class="text-4xl mb-3">🔌</div>
+          <h3 class="font-medium">Other Electronics</h3>
+        </div>
+        
+      </div>
+      <div class="text-center">
+        <button type="button" class="cat-show-more" data-grid="electronics-grid" onclick="toggleCatGrid(this)">Show more</button>
+      </div>
+      
+      <div class="text-center mt-12 fade-in">
+        <a href="https://wa.me/94772216854?text=Hi, I'm interested in Electronics" class="inline-flex items-center gap-2 bg-beige-300 text-primary-900 px-8 py-4 rounded-full font-semibold hover:bg-beige-200 transition">
+          Ask about Electronics
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  
+
+  <!-- ========== CUSTOM WORK ========== -->
+  <section id="custom" class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 fade-in">
+        <p class="text-primary-700 text-sm tracking-[0.25em] uppercase mb-3">Made to Order</p>
+        <h2 class="font-display text-3xl md:text-5xl text-primary-900">Custom Work</h2>
+        <div class="w-20 h-1 bg-primary-700 mx-auto mt-4"></div>
+        <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+          Door & Window Frames (උලුවහු) · Windows (ජනේල) · Doors (දොරවල්)<br>
+          Manufactured to your measurements.
+        </p>
+      </div>
+      
+      <div class="flex justify-center fade-in">
+        <a href="tel:0772216854" 
+           class="inline-flex items-center gap-3 bg-primary-800 text-white px-10 py-5 rounded-full text-lg font-semibold hover:bg-primary-700 transition shadow-lg">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          Call to Inquire
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  
+  <!-- ========== ABOUT ========== -->
+  <section id="about" class="py-20 md:py-28 bg-beige-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="fade-in">
+          <p class="text-primary-700 text-sm tracking-[0.25em] uppercase mb-3">Who We Are</p>
+          <h2 class="font-display text-3xl md:text-4xl text-primary-900 mb-6">Hasitha Furniture<br>& Electronics</h2>
+          <p class="text-gray-700 leading-relaxed mb-6">
+            Located in Alawwa, we provide quality furniture and reliable home electronics for families and businesses across the region. From elegant living room sets to essential home appliances, we focus on value, durability, and customer satisfaction.
+          </p>
+          <p class="text-gray-700 leading-relaxed">
+            Visit our showroom or contact us on WhatsApp for personalized recommendations and the best prices.
+          </p>
+        </div>
+        
+        <div class="bg-primary-900 rounded-3xl p-8 md:p-10 text-white fade-in">
+          <h3 class="font-display text-2xl mb-6">Why Choose Us</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="text-beige-300 text-xl">✓</span>
+              <span>Wide range of furniture & electronics</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-beige-300 text-xl">✓</span>
+              <span>Quality products at fair prices</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-beige-300 text-xl">✓</span>
+              <span>Friendly local service in Alawwa</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-beige-300 text-xl">✓</span>
+              <span>Easy WhatsApp ordering & support</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+<!-- ========== CONTACT ========== -->
+  
+<section id="contact" class="py-20 md:py-28 bg-beige-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in">
+        <p class="text-primary-700 text-sm tracking-[0.25em] uppercase mb-3">Get In Touch</p>
+        <h2 class="font-display text-3xl md:text-5xl text-primary-900">Contact Us</h2>
+        <div class="w-20 h-1 bg-primary-700 mx-auto mt-4"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+        
+        <a href="tel:0772216854" class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition fade-in">
+          <div class="w-14 h-14 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-primary-800" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+          </div>
+          <h3 class="font-semibold text-primary-900 mb-1">Call Us</h3>
+          <p class="text-gray-600 text-sm">077 221 6854</p>
+          <p class="text-gray-600 text-sm">071 234 6183</p>
+        </a>
+        
+        <a href="https://wa.me/94772216854" target="_blank" class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition fade-in">
+          <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-green-600" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <h3 class="font-semibold text-primary-900 mb-1">WhatsApp</h3>
+          <p class="text-gray-600 text-sm">077 221 6854</p>
+        </a>
+        
+        <a href="https://maps.app.goo.gl/X3bKU6z9PeMSV2TK8" target="_blank" rel="noopener" class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition fade-in block">
+          <div class="w-14 h-14 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-primary-800" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+          </div>
+          <h3 class="font-semibold text-primary-900 mb-1">Location</h3>
+          <p class="text-gray-600 text-sm">Ragalkanda,<br>Alawwa</p>
+          <p class="text-primary-700 text-xs mt-2 font-medium">View on Google Maps →</p>
+        </a>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-primary-950 text-beige-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="text-center md:text-left">
+          <p class="font-display text-xl text-white mb-1">Hasitha Furniture & Electronics</p>
+          <p class="text-sm text-beige-400">Quality for your home • Alawwa</p>
+          <a href="https://maps.app.goo.gl/X3bKU6z9PeMSV2TK8" target="_blank" rel="noopener" class="text-sm text-beige-400 hover:text-white transition mt-1 inline-block">📍 Ragalkanda, Alawwa → Map</a>
+        </div>
+        <div class="flex gap-6 text-sm">
+          <a href="/all-products.html?section=furniture" class="hover:text-white transition">Furniture</a>
+          <a href="/all-products.html?section=electronics" class="hover:text-white transition">Electronics</a>
+          <a href="#gifts" class="hover:text-white transition">Gifts</a>
+          <a href="#contact" class="hover:text-white transition">Contact</a>
+        </div>
+      </div>
+      <div class="border-t border-primary-800 mt-8 pt-8 text-center text-sm text-beige-500">
+        © 2026 Hasitha Furniture & Electronics. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/94772216854" target="_blank" 
+     class="whatsapp-float fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition">
+    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    // Navbar background on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('nav-blur', 'shadow-lg');
+      } else {
+        navbar.classList.remove('nav-blur', 'shadow-lg');
+      }
+    });
+    
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    
+    (function () {
+      var more = document.getElementById('navMore');
+      var btn = document.getElementById('navMoreBtn');
+      if (!btn || !more) return;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        more.classList.toggle('open');
+        btn.setAttribute('aria-expanded', more.classList.contains('open') ? 'true' : 'false');
+      });
+      document.addEventListener('click', function () {
+        more.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+      more.addEventListener('click', function (e) { e.stopPropagation(); });
+    })();
+
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+    
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Load products from Admin CMS
+    let allProducts = [];
+
+    
+        function parseSpecs(p) {
+          var list = [];
+          if (p.specs && p.specs.length) {
+            p.specs.forEach(function(s) {
+              if (s && (s.label || s.value)) list.push({ label: s.label || '', value: s.value || '' });
+            });
+          }
+          if (p.specs_text) {
+            String(p.specs_text).split(/\r?\n/).forEach(function(line) {
+              line = line.trim();
+              if (!line) return;
+              var parts = line.split('|');
+              if (parts.length < 2) parts = line.split(':');
+              if (parts.length >= 2) {
+                list.push({ label: parts[0].trim(), value: parts.slice(1).join('|').trim() });
+              }
+            });
+          }
+          return list;
+        }
+
+    
+    function slugifyName(name) {
+      return String(name || 'product')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 80) || 'product';
+    }
+    function buildProductSlugs(products) {
+      var used = {};
+      return (products || []).map(function(p) {
+        var base = slugifyName(p.name);
+        var s = base;
+        var n = 2;
+        while (used[s]) { s = base + '-' + n; n++; }
+        used[s] = true;
+        return s;
+      });
+    }
+    function productUrl(products, index) {
+      var slugs = buildProductSlugs(products);
+      if (index >= 0 && index < slugs.length) return '/product-view.html?p=' + encodeURIComponent(slugs[index]);
+      return '/product-view.html?id=' + index;
+    }
+
+    function isVisibleProduct(p) {
+      if (p.visible === false || p.visible === 'false' || p.visible === 'No') return false;
+      return true;
+    }
+
+    function isActiveSlide(s) {
+      if (s.visible === false || s.visible === 'false' || s.visible === 'No') return false;
+      const now = new Date();
+      if (s.publish_date) {
+        const start = new Date(s.publish_date);
+        if (!isNaN(start) && now < start) return false;
+      }
+      if (s.end_date) {
+        const end = new Date(s.end_date);
+        if (!isNaN(end) && now > end) return false;
+      }
+      return true;
+    }
+
+
+
+    
+    function openProductModal(index) {
+      const p = allProducts[index];
+      if (!p) return;
+      const modal = document.getElementById('product-modal');
+      document.getElementById('modal-category').textContent = productCategories(p).join(' · ');
+      document.getElementById('modal-name').textContent = p.name || '';
+      document.getElementById('modal-price').textContent = p.price || 'Price on request';
+      document.getElementById('modal-description').textContent = p.description || '';
+      
+      const disc = document.getElementById('modal-discount');
+      if (p.discount) {
+        disc.textContent = p.discount;
+        disc.classList.remove('hidden');
+      } else {
+        disc.classList.add('hidden');
+      }
+      
+      const stock = document.getElementById('modal-stock');
+      stock.textContent = p.stock || 'In Stock';
+      stock.className = 'text-sm mb-4 ' + (p.stock === 'Out of Stock' ? 'text-red-600' : 'text-green-600');
+      
+      const detailsWrap = document.getElementById('modal-details-wrap');
+      if (p.details) {
+        document.getElementById('modal-details').textContent = p.details;
+        detailsWrap.classList.remove('hidden');
+      } else {
+        detailsWrap.classList.add('hidden');
+      }
+      
+      const specsWrap = document.getElementById('modal-specs-wrap');
+      const specsBody = document.getElementById('modal-specs');
+      var specList = parseSpecs(p);
+      if (specList.length) {
+        specsBody.innerHTML = specList.map(s => `
+          <tr class="border-b border-gray-100">
+            <td class="py-2 pr-4 text-gray-500 font-medium w-1/3">${s.label || ''}</td>
+            <td class="py-2 text-gray-800">${s.value || ''}</td>
+          </tr>
+        `).join('');
+        specsWrap.classList.remove('hidden');
+      } else {
+        specsWrap.classList.add('hidden');
+      }
+      
+      // Images
+      const mainImg = document.getElementById('modal-main-image');
+      const noImg = document.getElementById('modal-no-image');
+      const thumbs = document.getElementById('modal-thumbs');
+      let images = [];
+      if (p.image) images.push(p.image);
+      if (p.gallery && Array.isArray(p.gallery)) {
+        p.gallery.forEach(g => {
+          const src = typeof g === 'string' ? g : (g && g.src);
+          if (src && !images.includes(src)) images.push(src);
+        });
+      }
+      if (images.length) {
+        mainImg.src = images[0];
+        mainImg.classList.remove('hidden');
+        noImg.classList.add('hidden');
+        thumbs.innerHTML = images.map((src, i) => `
+          <button type="button" onclick="document.getElementById('modal-main-image').src='${src}'"
+            class="w-16 h-16 rounded-lg overflow-hidden border-2 flex-shrink-0 ${i===0 ? 'border-primary-600' : 'border-transparent'} hover:border-primary-400">
+            <img src="${src}" class="w-full h-full object-contain" alt="">
+          </button>
+        `).join('');
+      } else {
+        mainImg.classList.add('hidden');
+        noImg.classList.remove('hidden');
+        thumbs.innerHTML = '';
+      }
+      
+      const wa = document.getElementById('modal-whatsapp');
+      wa.href = 'https://wa.me/94772216854?text=' + encodeURIComponent(p.whatsapp || ('Hi, I am interested in ' + p.name));
+      
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProductModal();
+    });
+
+
+
+    function toggleCatGrid(btn) {
+      var id = btn.getAttribute('data-grid');
+      var grid = document.getElementById(id);
+      if (!grid) return;
+      var open = grid.classList.toggle('is-expanded');
+      btn.textContent = open ? 'Show less' : 'Show more';
+    }
+
+    async function loadProducts() {
+      try {
+        const res = await fetch("/data/products.json");
+        const data = await res.json();
+        window.__productsFull = data.products || [];
+        allProducts = window.__productsFull.map(function(p, i) {
+          return Object.assign({}, p, { _i: i });
+        }).filter(isVisibleProduct);
+        renderProducts(allProducts);
+      } catch (e) {
+        console.error(e);
+        const grid = document.getElementById("products-grid");
+        if (grid) grid.innerHTML = '<div class="col-span-full text-center text-gray-500 py-10">Could not load products.</div>';
+      }
+    }
+
+
+    function catItem(x) {
+      if (x == null || x === '') return '';
+      if (typeof x === 'object') return String(x.name || x.label || x.value || x.item || x.c1 || '');
+      return String(x);
+    }
+
+    function displayCategoryName(x) {
+      var s = String(x || '').trim();
+      if (!s) return '';
+      if (s.toLowerCase() === 'wood') return 'Wooden';
+      return s;
+    }
+    function productCategories(p) {
+      if (!p) return [];
+      var raw = [];
+      if (Array.isArray(p.categories) && p.categories.length) raw = raw.concat(p.categories);
+      if (Array.isArray(p.category) && p.category.length) raw = raw.concat(p.category);
+      else if (p.category && typeof p.category === 'object' && !Array.isArray(p.category)) {
+        raw = raw.concat([p.category.c1, p.category.c2, p.category.c3, p.category.c4]);
+      } else if (p.category && typeof p.category === 'string') {
+        raw = raw.concat(p.category.split(','));
+      }
+      raw = raw.concat([p.cat1, p.cat2, p.cat3, p.cat4]);
+      var out = [];
+      var seen = {};
+      raw.forEach(function(x) {
+        String(catItem(x)).split(',').forEach(function(part) {
+          var s = part.trim();
+          if (!s) return;
+          var k = s.toLowerCase();
+          if (seen[k]) return;
+          seen[k] = true;
+          out.push(s);
+        });
+      });
+      return out;
+    }
+    var homeElectronicsCats = ['Electronics','Televisions','Refrigerators','Washing Machines','Ovens','Blenders','Mixer Grinders','Kettles','Irons','Kettles & Irons','Pressure Washers','Fans','Vacuum Cleaners','Rice Cookers','Party Boxes','Sound Systems & Radios','Lights & Bulbs','Other Electronics'];
+    function isElectronicsProduct(p) {
+      var cats = productCategories(p).map(function(c) { return String(c).toLowerCase(); });
+      return homeElectronicsCats.some(function(c) { return cats.indexOf(String(c).toLowerCase()) !== -1; });
+    }
+
+
+    
+    function parsePriceNumber(str) {
+      if (str == null || str === '') return null;
+      var s = String(str).replace(/,/g, '').replace(/[^\d.]/g, ' ');
+      var m = s.match(/(\d+(?:\.\d+)?)/);
+      return m ? parseFloat(m[1]) : null;
+    }
+    function formatRs(n) {
+      if (n == null || isNaN(n)) return '';
+      var rounded = Math.round(n);
+      return 'Rs. ' + rounded.toLocaleString('en-LK');
+    }
+    function parseDiscountInfo(discount, basePrice) {
+      if (!discount) return null;
+      var d = String(discount).trim();
+      var base = parsePriceNumber(basePrice);
+      if (base == null) return { label: d, sale: null, pct: null };
+      // percentage e.g. 10% or 10
+      var pctM = d.match(/(\d+(?:\.\d+)?)\s*%/);
+      if (pctM) {
+        var pct = parseFloat(pctM[1]);
+        var sale = base * (1 - pct / 100);
+        return { label: pct + '%', sale: sale, pct: pct };
+      }
+      var onlyNum = d.match(/^(\d+(?:\.\d+)?)$/);
+      if (onlyNum) {
+        var pct2 = parseFloat(onlyNum[1]);
+        if (pct2 > 0 && pct2 <= 100) {
+          var sale2 = base * (1 - pct2 / 100);
+          return { label: pct2 + '%', sale: sale2, pct: pct2 };
+        }
+      }
+      // fixed amount off e.g. Rs. 500 or 500 off
+      var amt = parsePriceNumber(d);
+      if (amt != null && amt > 0 && amt < base) {
+        return { label: d, sale: base - amt, pct: null };
+      }
+      return { label: d, sale: null, pct: null };
+    }
+    function priceHtml(price, discount) {
+      var p = String(price || '').trim();
+      // Price ranges (e.g. Rs. 17,500-35,000) — show as-is, no calculated sale price
+      if (/\d\s*[-–—to]+\s*\d/i.test(p) || (p.match(/\d/g) || []).length > 6 && p.indexOf('-') !== -1) {
+        return '<span class="price-main">' + (p || 'Price on request') + '</span>';
+      }
+      var info = parseDiscountInfo(discount, price);
+      if (!info || info.sale == null) {
+        return '<span class="price-main">' + (price || 'Price on request') + '</span>';
+      }
+      return '<span class="price-was">' + (price || '') + '</span> ' +
+        '<span class="price-now">' + formatRs(info.sale) + '</span>';
+    }
+    function applyPriceDisplay(priceEl, discountEl, price, discount) {
+      if (!priceEl) return;
+      var p = String(price || '').trim();
+      var isRange = /\d\s*[-–—to]+\s*\d/i.test(p);
+      if (isRange) {
+        priceEl.textContent = p || 'Price on request';
+        if (discountEl) {
+          if (discount) {
+            var lab = String(discount).trim();
+            if (/^\d+(\.\d+)?$/.test(lab)) lab = lab + '%';
+            if (lab && lab.toUpperCase().indexOf('OFF') === -1) lab = lab + (/%/.test(lab) ? ' OFF' : '');
+            discountEl.textContent = lab;
+            discountEl.classList.remove('hidden');
+          } else discountEl.classList.add('hidden');
+        }
+        return;
+      }
+      var info = parseDiscountInfo(discount, price);
+      if (info && info.sale != null) {
+        priceEl.innerHTML = '<span class="price-was">' + (price || '') + '</span> <span class="price-now">' + formatRs(info.sale) + '</span>';
+        if (discountEl) {
+          discountEl.textContent = (info.label || '') + (String(info.label).indexOf('%') >= 0 || info.pct ? ' OFF' : '');
+          discountEl.classList.remove('hidden');
+        }
+      } else {
+        priceEl.textContent = price || 'Price on request';
+        if (discountEl) {
+          if (discount) { discountEl.textContent = discount; discountEl.classList.remove('hidden'); }
+          else { discountEl.classList.add('hidden'); }
+        }
+      }
+    }
+
+    function isOutOfStock(p) {
+      var s = String((p && p.stock) || '').toLowerCase().replace(/[_-]+/g, ' ').trim();
+      return s === 'out of stock' || s === 'outofstock' || s === 'oos';
+    }
+    function oosBadge(p) {
+      return isOutOfStock(p) ? '<span class="oos-badge">OUT OF STOCK</span>' : '';
+    }
+    function discountBadgeLabel(discount) {
+      if (!discount) return '';
+      var d = String(discount).trim();
+      if (!d) return '';
+      if (/%\s*$/.test(d) || /^\d+(\.\d+)?$/.test(d)) {
+        var n = d.replace(/%/g, '').trim();
+        return n + '% OFF';
+      }
+      if (/off/i.test(d)) return d.toUpperCase();
+      return d.toUpperCase() + ' OFF';
+    }
+    function discountBadge(p) {
+      if (!p || !p.discount) return '';
+      var label = discountBadgeLabel(p.discount);
+      if (!label) return '';
+      return '<span class="discount-img-badge">' + label.replace(/</g, '') + '</span>';
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById("products-grid");
+      if (!grid) return;
+      if (!products || products.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center text-gray-500 py-10">No products in this category yet.</div>';
+        return;
+      }
+      const full = window.__productsFull || products;
+      function card(p) {
+        const id = (typeof p._i === 'number') ? p._i : full.indexOf(p);
+        return '<a href="' + productUrl(full, id >= 0 ? id : 0) + '" class="product-card-sm block">' +
+          '<div class="img-wrap" style="position:relative">' +
+          oosBadge(p) + discountBadge(p) +
+          (p.image
+            ? '<img src="' + p.image + '" alt="' + (p.name || '') + '">'
+            : '<div class="w-full h-full flex items-center justify-center text-2xl opacity-40">📦</div>') +
+          '</div><div class="meta"><h3>' + (p.name || '') + '</h3>' +
+          '<p class="price">' + priceHtml(p.price, p.discount) + '</p></div></a>';
+      }
+      // Group: Furniture first, then Electronics (no random mix)
+      var furn = [];
+      var elec = [];
+      var other = [];
+      products.forEach(function(p) {
+        if (isElectronicsProduct(p)) elec.push(p);
+        else furn.push(p);
+      });
+      // Wooden items first within Furniture
+      function isWoodenProduct(p) {
+        var cats = productCategories(p).map(function(c) { return String(c).toLowerCase(); });
+        return cats.indexOf('wooden') !== -1 || cats.indexOf('wood') !== -1;
+      }
+      furn.sort(function(a, b) {
+        var aw = isWoodenProduct(a) ? 0 : 1;
+        var bw = isWoodenProduct(b) ? 0 : 1;
+        if (aw !== bw) return aw - bw;
+        return 0;
+      });
+      var html = '';
+      if (furn.length) {
+        html += '<div class="col-span-full mb-2 mt-2"><h3 class="font-display text-xl md:text-2xl text-primary-900">Furniture</h3></div>';
+        html += furn.map(card).join('');
+      }
+      if (elec.length) {
+        html += '<div class="col-span-full mb-2 mt-8"><h3 class="font-display text-xl md:text-2xl text-primary-900">Electronics</h3></div>';
+        html += elec.map(card).join('');
+      }
+      grid.innerHTML = html || '<div class="col-span-full text-center text-gray-500 py-10">No products yet.</div>';
+    }
+
+    function filterByCategory(category) {
+      const filtered = allProducts.filter(function(p) {
+        return productCategories(p).some(function(c) {
+          return String(c).toLowerCase() === String(category).toLowerCase();
+        });
+      });
+      renderProducts(filtered);
+      const info = document.getElementById("category-filter-info");
+      const active = document.getElementById("active-category");
+      if (info && active) {
+        active.textContent = category;
+        info.classList.remove("hidden");
+      }
+      document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    
+    function searchProducts(query) {
+      const q = (query || "").toLowerCase().trim();
+      if (!q) {
+        showAllProducts();
+        return;
+      }
+      const filtered = allProducts.filter(p => {
+        const name = (p.name || "").toLowerCase();
+        const desc = (p.description || "").toLowerCase();
+        const cat = (p.category || "").toLowerCase();
+        return name.includes(q) || desc.includes(q) || cat.includes(q);
+      });
+      renderProducts(filtered);
+      const info = document.getElementById("category-filter-info");
+      const active = document.getElementById("active-category");
+      if (info && active) {
+        active.textContent = 'Search: "' + query + '"';
+        info.classList.remove("hidden");
+      }
+      document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function showAllProducts() {
+      renderProducts(allProducts);
+      const info = document.getElementById("category-filter-info");
+      if (info) info.classList.add("hidden");
+    }
+
+
+    document.querySelectorAll('.cat-show-more').forEach(function(btn) {
+      var grid = document.getElementById(btn.getAttribute('data-grid'));
+      if (!grid) return;
+      var n = grid.querySelectorAll('.cat-card').length;
+      var need = 4;
+      if (n <= need) btn.style.display = 'none';
+    });
+
+
+    
+    function hfHere() {
+      var p = (location.pathname || '/').replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+      if (!p || p === '/index') p = '/';
+      return p + (location.search || '');
+    }
+    function hfIsAllProducts() {
+      return (location.pathname || '').replace(/\.html$/, '').indexOf('all-products') !== -1;
+    }
+(function() {
+      try {
+        var here = hfHere();
+        if (here === '/index.html') here = '/';
+        var stack = [];
+        try { stack = JSON.parse(sessionStorage.getItem('hfNavStack') || '[]'); } catch (e) { stack = []; }
+        if (stack[stack.length - 1] !== here) stack.push(here);
+        if (stack.length > 30) stack = stack.slice(-30);
+        sessionStorage.setItem('hfNavStack', JSON.stringify(stack));
+      } catch (e) {}
+    })();
+
+
+    document.addEventListener('click', function(e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (!a || !a.getAttribute('href')) return;
+      var href = a.getAttribute('href');
+      if (href.indexOf('product-view') !== -1 || href.indexOf('all-products') !== -1 || href.indexOf('category.html') !== -1) {
+        try {
+          var key = 'hfScroll:' + location.pathname + location.search;
+          sessionStorage.setItem(key, String(window.scrollY || window.pageYOffset || 0));
+        } catch (err) {}
+      }
+    });
+    function hfRestoreScroll() {
+      if (location.hash === '#top') {
+        window.scrollTo(0, 0);
+        try { sessionStorage.setItem('hfScroll:/', '0'); } catch (e) {}
+        return;
+      }
+      try {
+        var key = 'hfScroll:' + location.pathname + location.search;
+        var y = sessionStorage.getItem(key);
+        if (y === null || y === '') return;
+        var n = parseInt(y, 10) || 0;
+        window.scrollTo(0, n);
+        setTimeout(function() { window.scrollTo(0, n); }, 50);
+        setTimeout(function() { window.scrollTo(0, n); }, 250);
+      } catch (err) {}
+    }
+
+    
+    document.querySelectorAll('a[href="/"], a[href="/index.html"], a[href="index.html"]').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        try {
+          sessionStorage.setItem('hfNavStack', JSON.stringify(['/']));
+          sessionStorage.setItem('hfScroll:/', '0');
+          sessionStorage.setItem('hfScroll:/index.html', '0');
+        } catch (err) {}
+        location.href = '/#top';
+      });
+    });
+
+    var __lp = loadProducts();
+    if (__lp && typeof __lp.then === 'function') {
+      __lp.then(function() { hfRestoreScroll(); }).catch(function() { hfRestoreScroll(); });
+    } else {
+      setTimeout(hfRestoreScroll, 400);
+    }
+
+
+    async function loadFeatured() {
+      try {
+        const res = await fetch('/data/products.json');
+        const data = await res.json();
+        const products = (data.products || []).map((p, i) => ({...p, _i: i}));
+        window.__productsFull = window.__productsFull || (data.products || []);
+        const featured = products.filter(p => isVisibleProduct(p) && (p.featured === true || p.featured === 'true' || p.featured === 'Yes') && !isOutOfStock(p));
+        featured.sort(function(a, b) {
+          function pos(p) {
+            var v = p.featured_position;
+            if (v === undefined || v === null || v === '') return null;
+            var n = parseInt(v, 10);
+            return (n >= 1 && n <= 4) ? n : null;
+          }
+          var pa = pos(a), pb = pos(b);
+          if (pa !== null && pb !== null) return pa - pb;
+          if (pa !== null) return -1;
+          if (pb !== null) return 1;
+          return a._i - b._i;
+        });
+        const section = document.getElementById('featured');
+        const track = document.getElementById('featured-grid');
+        const dotsEl = document.getElementById('feat-dots');
+        if (!section || !track) return;
+        if (!featured.length) {
+          section.classList.add('hidden');
+          return;
+        }
+        section.classList.remove('hidden');
+        var full = window.__productsFull || products;
+        var items = featured.slice(0, 12);
+        track.innerHTML = items.map(function(p) {
+          return '<div class="feat-slide"><a href="' + productUrl(full, p._i) + '">' +
+            '<div class="img-wrap">' +
+            (isOutOfStock(p) ? '<span class="oos-badge">OUT OF STOCK</span>' : '') + discountBadge(p) +
+            (p.image
+              ? '<img src="' + p.image + '" alt="' + (p.name || '').replace(/"/g, '&quot;') + '">'
+              : '<div class="w-full h-full flex items-center justify-center text-3xl opacity-40">📦</div>') +
+            '</div><div class="meta"><h3>' + (p.name || '') + '</h3>' +
+            '<p class="price">' + priceHtml(p.price, p.discount) + '</p></div></a></div>';
+        }).join('');
+
+        var featIndex = 0;
+        var featTimer = null;
+        function perView() {
+          return window.matchMedia('(min-width: 768px)').matches ? 3 : 2;
+        }
+        function maxIndex() {
+          return Math.max(0, items.length - perView());
+        }
+        function goFeat(i) {
+          featIndex = Math.max(0, Math.min(i, maxIndex()));
+          var pct = (100 / perView()) * featIndex;
+          track.style.transform = 'translateX(-' + pct + '%)';
+          if (dotsEl) {
+            var pages = maxIndex() + 1;
+            dotsEl.innerHTML = '';
+            for (var d = 0; d < pages; d++) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'feat-dot' + (d === featIndex ? ' active' : '');
+              b.setAttribute('aria-label', 'Slide ' + (d + 1));
+              (function(di) {
+                b.addEventListener('click', function() { goFeat(di); resetFeatTimer(); });
+              })(d);
+              dotsEl.appendChild(b);
+            }
+          }
+        }
+        function resetFeatTimer() {
+          if (featTimer) clearInterval(featTimer);
+          if (items.length <= perView()) return;
+          featTimer = setInterval(function() {
+            goFeat(featIndex >= maxIndex() ? 0 : featIndex + 1);
+          }, 4500);
+        }
+        var prevBtn = document.getElementById('feat-prev');
+        var nextBtn = document.getElementById('feat-next');
+        if (prevBtn) prevBtn.onclick = function() {
+          goFeat(featIndex <= 0 ? maxIndex() : featIndex - 1);
+          resetFeatTimer();
+        };
+        if (nextBtn) nextBtn.onclick = function() {
+          goFeat(featIndex >= maxIndex() ? 0 : featIndex + 1);
+          resetFeatTimer();
+        };
+        window.addEventListener('resize', function() { goFeat(Math.min(featIndex, maxIndex())); });
+        goFeat(0);
+        resetFeatTimer();
+      } catch (e) {
+        console.error(e);
+        document.getElementById('featured')?.classList.add('hidden');
+      }
+    }
+
+    // Homepage slideshow
+    let slideIndex = 0;
+    let slideTimer = null;
+    let slideItems = [];
+
+    async function loadSlideshow() {
+      try {
+        const res = await fetch('/data/slides.json');
+        const data = await res.json();
+        slideItems = (data.slides || []).filter(isActiveSlide);
+        const container = document.getElementById('slides-container');
+        const dots = document.getElementById('slide-dots');
+        const prev = document.getElementById('slide-prev');
+        const next = document.getElementById('slide-next');
+        if (!container || !slideItems.length) {
+          document.getElementById('slideshow')?.classList.add('hidden');
+          return;
+        }
+        document.getElementById('slideshow')?.classList.remove('hidden');
+
+        container.innerHTML = slideItems.map((s, i) => `
+          <div class="slide absolute inset-0 transition-opacity duration-700 ${i === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}">
+            <img src="${s.image}" alt="${s.title || ''}" class="w-full h-full object-contain">
+            ${(s.title || s.subtitle) ? `
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end">
+                <div class="p-6 md:p-10 text-white">
+                  ${s.title ? `<h3 class="font-display text-2xl md:text-4xl mb-1">${s.title}</h3>` : ''}
+                  ${s.subtitle ? `<p class="text-sm md:text-base text-white/90">${s.subtitle}</p>` : ''}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+
+        dots.innerHTML = slideItems.map((_, i) => `
+          <button type="button" class="slide-dot w-2.5 h-2.5 rounded-full ${i===0?'bg-white':'bg-white/50'}" data-i="${i}"></button>
+        `).join('');
+
+        if (slideItems.length > 1) {
+          prev.classList.remove('hidden');
+          next.classList.remove('hidden');
+          prev.onclick = () => goSlide(slideIndex - 1);
+          next.onclick = () => goSlide(slideIndex + 1);
+          dots.querySelectorAll('.slide-dot').forEach(btn => {
+            btn.onclick = () => goSlide(parseInt(btn.dataset.i, 10));
+          });
+          startSlideTimer();
+        }
+      } catch (e) {
+        console.error('Slideshow load error', e);
+      }
+    }
+
+    function goSlide(n) {
+      if (!slideItems.length) return;
+      slideIndex = (n + slideItems.length) % slideItems.length;
+      document.querySelectorAll('#slides-container .slide').forEach((el, i) => {
+        el.classList.toggle('opacity-100', i === slideIndex);
+        el.classList.toggle('z-10', i === slideIndex);
+        el.classList.toggle('opacity-0', i !== slideIndex);
+        el.classList.toggle('z-0', i !== slideIndex);
+      });
+      document.querySelectorAll('.slide-dot').forEach((d, i) => {
+        d.classList.toggle('bg-white', i === slideIndex);
+        d.classList.toggle('bg-white/50', i !== slideIndex);
+      });
+      startSlideTimer();
+    }
+
+    function startSlideTimer() {
+      clearInterval(slideTimer);
+      if (slideItems.length > 1) {
+        slideTimer = setInterval(() => goSlide(slideIndex + 1), 5000);
+      }
+    }
+
+    loadFeatured();
+    loadSlideshow();
+
+
+  </script>
+
+  <!-- ========== PRODUCT DETAIL MODAL ========== -->
+  <div id="product-modal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeProductModal()"></div>
+    <div class="absolute inset-4 md:inset-10 lg:inset-16 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row max-w-5xl mx-auto">
+      <!-- Images -->
+      <div class="md:w-1/2 bg-beige-100 flex flex-col">
+        <div class="relative flex-1 min-h-[240px] md:min-h-0 flex items-center justify-center overflow-hidden">
+          <img id="modal-main-image" src="" alt="" class="w-full h-full object-contain">
+          <div id="modal-no-image" class="hidden text-6xl opacity-40">📦</div>
+        </div>
+        <div id="modal-thumbs" class="flex gap-2 p-3 overflow-x-auto bg-beige-50 border-t border-beige-200"></div>
+      </div>
+      <!-- Details -->
+      <div class="md:w-1/2 p-6 md:p-8 overflow-y-auto flex flex-col">
+        <button onclick="closeProductModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 z-10">✕</button>
+        <p id="modal-category" class="text-xs text-primary-600 uppercase tracking-wider mb-1"></p>
+        <h2 id="modal-name" class="font-display text-2xl md:text-3xl text-primary-900 mb-2"></h2>
+        <div class="flex items-center gap-2 mb-2">
+          <p id="modal-price" class="font-semibold text-primary-800 text-lg"></p>
+          <span id="modal-discount" class="hidden text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full"></span>
+        </div>
+        <p id="modal-stock" class="text-sm mb-4"></p>
+        <p id="modal-description" class="text-gray-600 text-sm mb-4"></p>
+        <div id="modal-details-wrap" class="hidden mb-4">
+          <h3 class="font-semibold text-primary-900 text-sm mb-1">Details</h3>
+          <p id="modal-details" class="text-gray-600 text-sm whitespace-pre-line"></p>
+        </div>
+        <div id="modal-specs-wrap" class="hidden mb-6">
+          <h3 class="font-semibold text-primary-900 text-sm mb-2">Specifications</h3>
+          <table class="w-full text-sm">
+            <tbody id="modal-specs"></tbody>
+          </table>
+        </div>
+        <div class="mt-auto pt-4">
+          <a id="modal-whatsapp" href="#" target="_blank"
+             class="inline-flex items-center justify-center gap-2 w-full bg-green-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-green-700 transition">
+            Inquire on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0ae74e200e8d47a79f237ba25ae4de2c","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0ae74e200e8d47a79f237ba25ae4de2c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
