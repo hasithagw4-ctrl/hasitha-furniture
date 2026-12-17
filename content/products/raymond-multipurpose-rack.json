@@ -6,6 +6,9 @@
     "Study",
     "Plastic Items"
   ],
+  "cat1": "",
+  "cat2": "",
+  "cat3": "",
   "description": "3-tier stackable plastic multipurpose rack with apple-pattern ventilation. Durable, lightweight and ideal for kitchen, bathroom or home organisation.",
   "details": "The Raymond Multipurpose Rack by Ruby Plastic is a practical 3-tier stackable storage solution. Made from strong plastic with decorative apple-shaped ventilation holes for better air circulation. The open-front design allows easy access to items. Lightweight yet durable, it is perfect for organising kitchen essentials, toiletries, toys or household items. Can be used as a single unit or stacked as needed. Suitable for any home in Sri Lanka.",
   "price": "Rs. 2,580",
@@ -18,6 +21,11 @@
   "gallery": [
     "/images/uploads/grok-image-24e6e66c-d3bd-43aa-883b-87ff50ca3b04.jpg"
   ],
+  "gallery2": "",
+  "gallery3": "",
+  "gallery4": "",
+  "gallery5": "",
+  "gallery6": "",
   "specs_text": "Brand | Ruby Plastic\nProduct Name | Raymond Multipurpose Rack\nMaterial | High-quality Plastic\nType | 3-Tier Stackable Multipurpose Rack\nDesign | Open-front with apple-pattern ventilation\nColour | Yellow (other colours available)\nDimensions | Width 14 inch × Depth 10 inch × Height 25 inch\nFeatures | Stackable, Lightweight, Easy to clean\nSuitable For | Kitchen, Bathroom, Home Storage",
   "has_colors": "Yes",
   "colors": [
@@ -37,8 +45,17 @@
       "name": "Purple",
       "swatch": "#bf77f6",
       "image": "",
-      "stock": "In Stock"
+      "stock": "Out of Stock"
     }
   ],
+  "has_variants": "No",
+  "variant_attr1_name": "Size",
+  "variant_attr1_values": "",
+  "variant_attr2_name": "Finish",
+  "variant_attr2_values": "",
+  "variant_attr3_name": "",
+  "variant_attr3_values": "",
+  "variant_custom_details": "No",
+  "variants": [],
   "whatsapp": "Hi, I'm interested in this product"
 }
