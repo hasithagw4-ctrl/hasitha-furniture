@@ -478,6 +478,23 @@
       color: #15803d;
       font-weight: 700;
     }
+    .product-card-sm .meta .price,
+    .product-card-feat .meta .price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+      line-height: 1.25;
+    }
+    .product-card-sm .meta .price .price-was,
+    .product-card-feat .meta .price .price-was {
+      margin-right: 0;
+      font-size: 0.78em;
+    }
+    .product-card-sm .meta .price .price-now,
+    .product-card-feat .meta .price .price-now {
+      font-size: 1em;
+    }
     .discount-badge, #discount {
       font-size: 0.7rem;
       background: #dcfce7;
@@ -1390,11 +1407,11 @@
     }
     function parsePriceRange(str) {
       if (str == null || str === '') return null;
-      var s = String(str).replace(/,/g, ' ');
+      // Remove thousand separators first so "8,900-13,900" → "8900-13900"
+      var s = String(str).replace(/,/g, '');
+      if (!/[-–—]|(\s+to\s+)/i.test(s)) return null;
       var nums = s.match(/\d+(?:\.\d+)?/g);
       if (!nums || nums.length < 2) return null;
-      // only treat as range if separator present
-      if (!/[-–—]|(\s+to\s+)/i.test(String(str))) return null;
       var a = parseFloat(nums[0]);
       var b = parseFloat(nums[1]);
       if (isNaN(a) || isNaN(b)) return null;
@@ -1406,7 +1423,7 @@
       return 'Rs. ' + rounded.toLocaleString('en-LK');
     }
     function formatRsRange(low, high) {
-      return formatRs(low) + '-' + Math.round(high).toLocaleString('en-LK');
+      return formatRs(low) + ' - ' + formatRs(high).replace(/^Rs\.\s*/, '');
     }
     function parseDiscountInfo(discount, basePrice) {
       if (!discount) return null;
@@ -1463,7 +1480,7 @@
         return '<span class="price-main">' + p + '</span>';
       }
       if (info.isRange && info.saleHigh != null) {
-        return '<span class="price-was">' + p + '</span> ' +
+        return '<span class="price-was">' + p + '</span>' +
           '<span class="price-now">' + formatRsRange(info.sale, info.saleHigh) + '</span>';
       }
       return '<span class="price-was">' + p + '</span> ' +

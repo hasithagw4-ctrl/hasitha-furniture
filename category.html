@@ -230,11 +230,13 @@
     }
     function parsePriceRange(str) {
       if (str == null || str === '') return null;
-      var s = String(str).replace(/,/g, ' ');
+      // Remove thousand separators first so "8,900-13,900" → "8900-13900"
+      var s = String(str).replace(/,/g, '');
+      if (!/[-–—]|(\s+to\s+)/i.test(s)) return null;
       var nums = s.match(/\d+(?:\.\d+)?/g);
       if (!nums || nums.length < 2) return null;
-      if (!/[-–—]|(\s+to\s+)/i.test(String(str))) return null;
-      var a = parseFloat(nums[0]), b = parseFloat(nums[1]);
+      var a = parseFloat(nums[0]);
+      var b = parseFloat(nums[1]);
       if (isNaN(a) || isNaN(b)) return null;
       return { low: Math.min(a, b), high: Math.max(a, b) };
     }
@@ -243,7 +245,7 @@
       return 'Rs. ' + Math.round(n).toLocaleString('en-LK');
     }
     function formatRsRange(low, high) {
-      return formatRs(low) + '-' + Math.round(high).toLocaleString('en-LK');
+      return formatRs(low) + ' - ' + formatRs(high).replace(/^Rs\.\s*/, '');
     }
     function parseDiscountInfo(discount, basePrice) {
       if (!discount) return null;
