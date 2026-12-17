@@ -13,7 +13,7 @@
   "price": "Rs. 225,000",
   "discount": "",
   "stock": "Out of Stock",
-  "visible": "Yes",
+  "visible": "No",
   "featured": "Yes",
   "featured_position": "1",
   "image": "/images/uploads/pasted-image-1786775458895.png",
@@ -33,5 +33,14 @@
   "specs_text": "Type | 3-Door Wardrobe\nMaterial | Teak wood\nColour / Finish | Natural teak brown\nDoors | 3 (with locks & keys)\nDrawers | 5 Drawers\nHandles | Silver metal\nStyle | Classic / Traditional\nUse | Bedroom storage",
   "has_colors": "No",
   "colors": [],
+  "has_variants": "No",
+  "variant_attr1_name": "Size",
+  "variant_attr1_values": "",
+  "variant_attr2_name": "Finish",
+  "variant_attr2_values": "",
+  "variant_attr3_name": "",
+  "variant_attr3_values": "",
+  "variant_custom_details": "No",
+  "variants": [],
   "whatsapp": "Hi, I'm interested in this product"
 }
