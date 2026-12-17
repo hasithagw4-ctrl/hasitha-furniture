@@ -30,8 +30,7 @@ collections:
       - price
       - stock
       - visible
-    # |STOCK:...| and |VIS:...| are parsed by admin/index.html into OOS / V OFF badges
-    summary: "{{name}} — {{price}} |STOCK:{{stock}}| |VIS:{{visible}}| — {{category}}"
+    summary: "{{name}} — {{price}} — {{category}}"
     fields:
       - { label: "Product Name", name: "name", widget: "string" }
       - label: "Categories (saved)"

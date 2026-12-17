@@ -24,8 +24,8 @@
       #hf-admin-bar .brand { opacity: 0.9; font-weight: 500; white-space: nowrap; }
       body.hf-logged-in #hf-admin-bar { display: flex; }
       body.hf-logged-in #hf-bulk-btn { display: inline-block; }
+      body.hf-logged-in #hf-back-btn { display: inline-block; }
 
-      /* Bulk Price — bottom-left, away from Save/Publish */
       #hf-bulk-btn {
         position: fixed;
         left: 12px;
@@ -49,7 +49,26 @@
         background: #4a3420;
       }
 
-      /* small top gap so CMS header is not tight under bar on left only */
+      #hf-back-btn {
+        position: fixed;
+        left: 12px;
+        bottom: 64px;
+        z-index: 99999;
+        display: none;
+        background: #1f2937;
+        color: #f3ebe0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.55rem 0.95rem;
+        border-radius: 999px;
+        box-shadow: 0 4px 14px rgba(0,0,0,.28);
+        border: 1px solid rgba(243,235,224,.25);
+        opacity: 0.92;
+        cursor: pointer;
+      }
+      #hf-back-btn:hover { opacity: 1; background: #374151; }
+
       body { padding-top: 0 !important; }
 
       #hf-toast {
@@ -97,21 +116,16 @@
         position: relative;
       }
 
-      /* Product list badges */
-      .hf-badge-row {
-        display: inline-flex;
-        gap: 6px;
-        margin-right: 8px;
-        vertical-align: middle;
-      }
+      /* Safe badges — injected as extra nodes only, never rewrite whole rows */
       .hf-badge {
         display: inline-block;
         font-size: 0.68rem;
         font-weight: 700;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.04em;
         padding: 2px 7px;
         border-radius: 999px;
         line-height: 1.3;
+        margin-right: 6px;
         vertical-align: middle;
         white-space: nowrap;
       }
@@ -125,32 +139,6 @@
         color: #e5e7eb;
         border: 1px solid #9ca3af;
       }
-      .hf-price-inline {
-        color: #fbbf24;
-        font-weight: 600;
-      }
-      /* Back button */
-      #hf-back-btn {
-        position: fixed;
-        left: 12px;
-        bottom: 64px;
-        z-index: 99999;
-        display: none;
-        background: #1f2937;
-        color: #f3ebe0;
-        text-decoration: none;
-        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        font-size: 0.8rem;
-        font-weight: 600;
-        padding: 0.55rem 0.95rem;
-        border-radius: 999px;
-        box-shadow: 0 4px 14px rgba(0,0,0,.28);
-        border: 1px solid rgba(243,235,224,.25);
-        opacity: 0.92;
-        cursor: pointer;
-      }
-      #hf-back-btn:hover { opacity: 1; background: #374151; }
-      body.hf-logged-in #hf-back-btn { display: inline-block; }
     </style>
   </head>
   <body>
@@ -251,101 +239,7 @@
         setInterval(hfSyncChrome, 600);
         new MutationObserver(hfSyncChrome).observe(document.body, { childList: true, subtree: true });
 
-
-        // --- Product list: OOS / V OFF badges, price highlight, push inactive to bottom ---
-        function hfEnhanceProductList() {
-          var hash = location.hash || '';
-          if (!/collections\/products/i.test(hash) || /\/entries\//i.test(hash)) return;
-
-          var nodes = document.querySelectorAll('a, button, [role="link"], [role="button"], li, div');
-          var rows = [];
-          nodes.forEach(function (el) {
-            if (el.dataset.hfRowDone) return;
-            var t = el.textContent || '';
-            if (!/\|STOCK:/.test(t) || !/\|VIS:/.test(t)) return;
-            // Prefer the innermost element that still has the full markers
-            if (el.querySelector && el.querySelector('[data-hf-row-done], .hf-badge-row')) return;
-            rows.push(el);
-          });
-
-          rows.forEach(function (el) {
-            if (el.dataset.hfRowDone) return;
-            var text = el.textContent || '';
-            var stockM = text.match(/\|STOCK:([^|]*)\|/);
-            var visM = text.match(/\|VIS:([^|]*)\|/);
-            if (!stockM || !visM) return;
-
-            var stock = (stockM[1] || '').trim();
-            var vis = (visM[1] || '').trim();
-            var isOos = /out of stock/i.test(stock);
-            var isVoff = /^no$/i.test(vis);
-
-            // Rewrite visible text: strip markers, keep name — price — category
-            var cleaned = text
-              .replace(/\s*\|STOCK:[^|]*\|\s*/g, ' ')
-              .replace(/\s*\|VIS:[^|]*\|\s*/g, ' ')
-              .replace(/\s{2,}/g, ' ')
-              .trim();
-
-            // Find a text-ish child to update, else set textContent carefully
-            var target = el;
-            // Prefer span/div that contains the summary text without destroying image
-            var walk = el.querySelectorAll('span, p, div');
-            for (var i = 0; i < walk.length; i++) {
-              var w = walk[i];
-              if (/\|STOCK:/.test(w.textContent || '')) {
-                target = w;
-                break;
-              }
-            }
-
-            var badgeHtml = '';
-            if (isOos) badgeHtml += '<span class="hf-badge hf-badge-oos">OOS</span>';
-            if (isVoff) badgeHtml += '<span class="hf-badge hf-badge-voff">V OFF</span>';
-            var prefix = badgeHtml ? '<span class="hf-badge-row">' + badgeHtml + '</span>' : '';
-
-            // Highlight price segment "— Rs. ..." or "— Price on request"
-            var priceHtml = cleaned.replace(
-              /(—\s*)((?:Rs\.?\s*)?[\d,.\-]+(?:\s*-\s*(?:Rs\.?\s*)?[\d,.\-]+)?|Price on request)/i,
-              function (_, dash, price) {
-                return dash + '<span class="hf-price-inline">' + price + '</span>';
-              }
-            );
-
-            target.innerHTML = prefix + priceHtml;
-            el.dataset.hfRowDone = '1';
-            el.dataset.hfOos = isOos ? '1' : '0';
-            el.dataset.hfVoff = isVoff ? '1' : '0';
-            el.dataset.hfInactive = (isOos || isVoff) ? '1' : '0';
-          });
-
-          // Reorder: active first, inactive (OOS or V OFF) at bottom — within a common parent list
-          var marked = Array.prototype.slice.call(document.querySelectorAll('[data-hf-inactive]'));
-          if (marked.length < 2) return;
-
-          // Group by parent
-          var byParent = new Map();
-          marked.forEach(function (el) {
-            var p = el.parentElement;
-            if (!p) return;
-            if (!byParent.has(p)) byParent.set(p, []);
-            byParent.get(p).push(el);
-          });
-
-          byParent.forEach(function (list, parent) {
-            if (list.length < 2) return;
-            var active = list.filter(function (e) { return e.dataset.hfInactive !== '1'; });
-            var inactive = list.filter(function (e) { return e.dataset.hfInactive === '1'; });
-            if (!inactive.length) return;
-            // Append active then inactive to preserve relative order within groups
-            active.concat(inactive).forEach(function (e) {
-              parent.appendChild(e);
-            });
-          });
-        }
-
-        setInterval(hfEnhanceProductList, 700);
-        new MutationObserver(function () { hfEnhanceProductList(); }).observe(document.body, { childList: true, subtree: true });
+        setInterval(enhancePublishButtons, 800);
 
         var backBtn = document.getElementById('hf-back-btn');
         if (backBtn) {
@@ -355,7 +249,37 @@
           });
         }
 
-        setInterval(enhancePublishButtons, 800);
+        /**
+         * Safe badge injector:
+         * - Only runs on products collection list
+         * - Only touches leaf text nodes / small cells that EXACTLY equal stock/visible values
+         * - Never sets innerHTML on large containers
+         */
+        function hfSafeBadges() {
+          var hash = location.hash || '';
+          if (!/collections\/products/i.test(hash) || /\/entries\//i.test(hash)) return;
+
+          // Only leaf-ish cells/spans with exact field values — never rewrite large nodes
+          var all = document.querySelectorAll('td, span, div');
+          for (var i = 0; i < all.length; i++) {
+            var el = all[i];
+            if (el.dataset.hfBadge) continue;
+            if (el.children && el.children.length > 1) continue;
+            var t = (el.textContent || '').trim();
+            if (t === 'Out of Stock') {
+              el.dataset.hfBadge = 'oos';
+              if (!el.querySelector('.hf-badge-oos')) {
+                var b = document.createElement('span');
+                b.className = 'hf-badge hf-badge-oos';
+                b.textContent = 'OOS';
+                el.insertBefore(b, el.firstChild);
+                el.appendChild(document.createTextNode(' '));
+              }
+            }
+          }
+        }
+
+        setInterval(hfSafeBadges, 1200);
       })();
     </script>
 
