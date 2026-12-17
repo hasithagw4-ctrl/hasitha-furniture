@@ -130,13 +130,13 @@
       margin-right: 0.35rem;
     }
     .price-now {
-      color: #b45309;
+      color: #15803d;
       font-weight: 700;
     }
     .discount-badge, #discount {
       font-size: 0.7rem;
-      background: #fee2e2;
-      color: #b91c1c;
+      background: #dcfce7;
+      color: #166534;
       padding: 0.15rem 0.5rem;
       border-radius: 999px;
       font-weight: 600;
@@ -149,7 +149,7 @@
       top: 8px;
       right: 8px;
       z-index: 3;
-      background: #b91c1c;
+      background: #16a34a;
       color: #fff;
       font-size: 10px;
       font-weight: 700;
@@ -376,83 +376,118 @@
       var m = s.match(/(\d+(?:\.\d+)?)/);
       return m ? parseFloat(m[1]) : null;
     }
+    function parsePriceRange(str) {
+      if (str == null || str === '') return null;
+      var s = String(str).replace(/,/g, ' ');
+      var nums = s.match(/\d+(?:\.\d+)?/g);
+      if (!nums || nums.length < 2) return null;
+      // only treat as range if separator present
+      if (!/[-–—]|(\s+to\s+)/i.test(String(str))) return null;
+      var a = parseFloat(nums[0]);
+      var b = parseFloat(nums[1]);
+      if (isNaN(a) || isNaN(b)) return null;
+      return { low: Math.min(a, b), high: Math.max(a, b) };
+    }
     function formatRs(n) {
       if (n == null || isNaN(n)) return '';
       var rounded = Math.round(n);
       return 'Rs. ' + rounded.toLocaleString('en-LK');
     }
+    function formatRsRange(low, high) {
+      return formatRs(low) + '-' + Math.round(high).toLocaleString('en-LK');
+    }
     function parseDiscountInfo(discount, basePrice) {
       if (!discount) return null;
       var d = String(discount).trim();
-      var base = parsePriceNumber(basePrice);
-      if (base == null) return { label: d, sale: null, pct: null };
-      // percentage e.g. 10% or 10
+      var range = parsePriceRange(basePrice);
+      var base = range ? range.low : parsePriceNumber(basePrice);
+      if (base == null) return { label: d, sale: null, saleHigh: null, pct: null, isRange: false };
+      var pct = null;
       var pctM = d.match(/(\d+(?:\.\d+)?)\s*%/);
-      if (pctM) {
-        var pct = parseFloat(pctM[1]);
-        var sale = base * (1 - pct / 100);
-        return { label: pct + '%', sale: sale, pct: pct };
-      }
-      var onlyNum = d.match(/^(\d+(?:\.\d+)?)$/);
-      if (onlyNum) {
-        var pct2 = parseFloat(onlyNum[1]);
-        if (pct2 > 0 && pct2 <= 100) {
-          var sale2 = base * (1 - pct2 / 100);
-          return { label: pct2 + '%', sale: sale2, pct: pct2 };
+      if (pctM) pct = parseFloat(pctM[1]);
+      else {
+        var onlyNum = d.match(/^(\d+(?:\.\d+)?)$/);
+        if (onlyNum) {
+          var pct2 = parseFloat(onlyNum[1]);
+          if (pct2 > 0 && pct2 <= 100) pct = pct2;
         }
       }
-      // fixed amount off e.g. Rs. 500 or 500 off
+      if (pct != null) {
+        if (range) {
+          return {
+            label: pct + '%',
+            sale: range.low * (1 - pct / 100),
+            saleHigh: range.high * (1 - pct / 100),
+            pct: pct,
+            isRange: true,
+            low: range.low,
+            high: range.high
+          };
+        }
+        return { label: pct + '%', sale: base * (1 - pct / 100), saleHigh: null, pct: pct, isRange: false };
+      }
       var amt = parsePriceNumber(d);
       if (amt != null && amt > 0 && amt < base) {
-        return { label: d, sale: base - amt, pct: null };
+        if (range) {
+          return {
+            label: d,
+            sale: range.low - amt,
+            saleHigh: range.high - amt,
+            pct: null,
+            isRange: true,
+            low: range.low,
+            high: range.high
+          };
+        }
+        return { label: d, sale: base - amt, saleHigh: null, pct: null, isRange: false };
       }
-      return { label: d, sale: null, pct: null };
+      return { label: d, sale: null, saleHigh: null, pct: null, isRange: !!range };
     }
     function priceHtml(price, discount) {
       var p = String(price || '').trim();
-      // Price ranges (e.g. Rs. 17,500-35,000) — show as-is, no calculated sale price
-      if (/\d\s*[-–—to]+\s*\d/i.test(p) || (p.match(/\d/g) || []).length > 6 && p.indexOf('-') !== -1) {
-        return '<span class="price-main">' + (p || 'Price on request') + '</span>';
-      }
+      if (!p) return '<span class="price-main">Price on request</span>';
       var info = parseDiscountInfo(discount, price);
       if (!info || info.sale == null) {
-        return '<span class="price-main">' + (price || 'Price on request') + '</span>';
+        return '<span class="price-main">' + p + '</span>';
       }
-      return '<span class="price-was">' + (price || '') + '</span> ' +
+      if (info.isRange && info.saleHigh != null) {
+        return '<span class="price-was">' + p + '</span> ' +
+          '<span class="price-now">' + formatRsRange(info.sale, info.saleHigh) + '</span>';
+      }
+      return '<span class="price-was">' + p + '</span> ' +
         '<span class="price-now">' + formatRs(info.sale) + '</span>';
     }
     function applyPriceDisplay(priceEl, discountEl, price, discount) {
       if (!priceEl) return;
       var p = String(price || '').trim();
-      var isRange = /\d\s*[-–—to]+\s*\d/i.test(p);
-      if (isRange) {
-        priceEl.textContent = p || 'Price on request';
-        if (discountEl) {
-          if (discount) {
-            var lab = String(discount).trim();
-            if (/^\d+(\.\d+)?$/.test(lab)) lab = lab + '%';
-            if (lab && lab.toUpperCase().indexOf('OFF') === -1) lab = lab + (/%/.test(lab) ? ' OFF' : '');
-            discountEl.textContent = lab;
-            discountEl.classList.remove('hidden');
-          } else discountEl.classList.add('hidden');
-        }
-        return;
-      }
       var info = parseDiscountInfo(discount, price);
       if (info && info.sale != null) {
-        priceEl.innerHTML = '<span class="price-was">' + (price || '') + '</span> <span class="price-now">' + formatRs(info.sale) + '</span>';
+        if (info.isRange && info.saleHigh != null) {
+          priceEl.innerHTML = '<span class="price-was">' + p + '</span> <span class="price-now">' + formatRsRange(info.sale, info.saleHigh) + '</span>';
+        } else {
+          priceEl.innerHTML = '<span class="price-was">' + p + '</span> <span class="price-now">' + formatRs(info.sale) + '</span>';
+        }
         if (discountEl) {
-          discountEl.textContent = (info.label || '') + (String(info.label).indexOf('%') >= 0 || info.pct ? ' OFF' : '');
+          var lab = info.label || '';
+          if (lab && (String(lab).indexOf('%') >= 0 || info.pct) && lab.toUpperCase().indexOf('OFF') === -1) lab = lab + ' OFF';
+          else if (lab && lab.toUpperCase().indexOf('OFF') === -1 && !info.pct) lab = lab + ' OFF';
+          discountEl.textContent = lab;
           discountEl.classList.remove('hidden');
         }
       } else {
-        priceEl.textContent = price || 'Price on request';
+        priceEl.textContent = p || 'Price on request';
         if (discountEl) {
-          if (discount) { discountEl.textContent = discount; discountEl.classList.remove('hidden'); }
-          else { discountEl.classList.add('hidden'); }
+          if (discount) {
+            var lab2 = String(discount).trim();
+            if (/^\d+(\.\d+)?$/.test(lab2)) lab2 = lab2 + '%';
+            if (lab2 && lab2.toUpperCase().indexOf('OFF') === -1) lab2 = lab2 + (/%/.test(lab2) ? ' OFF' : '');
+            discountEl.textContent = lab2;
+            discountEl.classList.remove('hidden');
+          } else discountEl.classList.add('hidden');
         }
       }
     }
+
 
     function isOutOfStock(p) {
       var s = String((p && p.stock) || '').toLowerCase().replace(/[_-]+/g, ' ').trim();

@@ -475,13 +475,13 @@
       margin-right: 0.35rem;
     }
     .price-now {
-      color: #b45309;
+      color: #15803d;
       font-weight: 700;
     }
     .discount-badge, #discount {
       font-size: 0.7rem;
-      background: #fee2e2;
-      color: #b91c1c;
+      background: #dcfce7;
+      color: #166534;
       padding: 0.15rem 0.5rem;
       border-radius: 999px;
       font-weight: 600;
@@ -494,7 +494,7 @@
       top: 8px;
       right: 8px;
       z-index: 3;
-      background: #b91c1c;
+      background: #16a34a;
       color: #fff;
       font-size: 10px;
       font-weight: 700;
@@ -640,13 +640,23 @@
   <!-- ========== SEARCH BAR ========== -->
   <section class="bg-beige-50 py-6 border-b border-beige-200 sticky top-16 z-40">
     <div class="max-w-2xl mx-auto px-4">
-      <div class="relative">
-        <input type="text" id="product-search" placeholder="Search furniture, electronics, gifts..." 
-               class="w-full px-5 py-3.5 pl-12 rounded-full border border-primary-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white shadow-sm text-sm"
-               oninput="searchProducts(this.value)">
-        <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="relative" id="search-wrap">
+        <input type="search" id="product-search" name="q" autocomplete="off" enterkeyhint="search"
+               placeholder="Search furniture, electronics, gifts..."
+               class="w-full px-5 py-3.5 pl-12 pr-14 rounded-full border border-primary-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white shadow-sm text-sm"
+               oninput="onSearchInput(this.value)"
+               onkeydown="onSearchKeydown(event)">
+        <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
+        <button type="button" id="search-go-btn" onclick="runProductSearch()" title="Search"
+                class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-primary-900 text-beige-100 hover:bg-primary-800 flex items-center justify-center shadow-sm transition"
+                aria-label="Search">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+        <div id="search-suggest" class="hidden absolute left-0 right-0 top-full mt-2 bg-white border border-primary-100 rounded-2xl shadow-lg overflow-hidden z-50 max-h-80 overflow-y-auto" role="listbox"></div>
       </div>
     </div>
   </section>
@@ -1378,83 +1388,118 @@
       var m = s.match(/(\d+(?:\.\d+)?)/);
       return m ? parseFloat(m[1]) : null;
     }
+    function parsePriceRange(str) {
+      if (str == null || str === '') return null;
+      var s = String(str).replace(/,/g, ' ');
+      var nums = s.match(/\d+(?:\.\d+)?/g);
+      if (!nums || nums.length < 2) return null;
+      // only treat as range if separator present
+      if (!/[-–—]|(\s+to\s+)/i.test(String(str))) return null;
+      var a = parseFloat(nums[0]);
+      var b = parseFloat(nums[1]);
+      if (isNaN(a) || isNaN(b)) return null;
+      return { low: Math.min(a, b), high: Math.max(a, b) };
+    }
     function formatRs(n) {
       if (n == null || isNaN(n)) return '';
       var rounded = Math.round(n);
       return 'Rs. ' + rounded.toLocaleString('en-LK');
     }
+    function formatRsRange(low, high) {
+      return formatRs(low) + '-' + Math.round(high).toLocaleString('en-LK');
+    }
     function parseDiscountInfo(discount, basePrice) {
       if (!discount) return null;
       var d = String(discount).trim();
-      var base = parsePriceNumber(basePrice);
-      if (base == null) return { label: d, sale: null, pct: null };
-      // percentage e.g. 10% or 10
+      var range = parsePriceRange(basePrice);
+      var base = range ? range.low : parsePriceNumber(basePrice);
+      if (base == null) return { label: d, sale: null, saleHigh: null, pct: null, isRange: false };
+      var pct = null;
       var pctM = d.match(/(\d+(?:\.\d+)?)\s*%/);
-      if (pctM) {
-        var pct = parseFloat(pctM[1]);
-        var sale = base * (1 - pct / 100);
-        return { label: pct + '%', sale: sale, pct: pct };
-      }
-      var onlyNum = d.match(/^(\d+(?:\.\d+)?)$/);
-      if (onlyNum) {
-        var pct2 = parseFloat(onlyNum[1]);
-        if (pct2 > 0 && pct2 <= 100) {
-          var sale2 = base * (1 - pct2 / 100);
-          return { label: pct2 + '%', sale: sale2, pct: pct2 };
+      if (pctM) pct = parseFloat(pctM[1]);
+      else {
+        var onlyNum = d.match(/^(\d+(?:\.\d+)?)$/);
+        if (onlyNum) {
+          var pct2 = parseFloat(onlyNum[1]);
+          if (pct2 > 0 && pct2 <= 100) pct = pct2;
         }
       }
-      // fixed amount off e.g. Rs. 500 or 500 off
+      if (pct != null) {
+        if (range) {
+          return {
+            label: pct + '%',
+            sale: range.low * (1 - pct / 100),
+            saleHigh: range.high * (1 - pct / 100),
+            pct: pct,
+            isRange: true,
+            low: range.low,
+            high: range.high
+          };
+        }
+        return { label: pct + '%', sale: base * (1 - pct / 100), saleHigh: null, pct: pct, isRange: false };
+      }
       var amt = parsePriceNumber(d);
       if (amt != null && amt > 0 && amt < base) {
-        return { label: d, sale: base - amt, pct: null };
+        if (range) {
+          return {
+            label: d,
+            sale: range.low - amt,
+            saleHigh: range.high - amt,
+            pct: null,
+            isRange: true,
+            low: range.low,
+            high: range.high
+          };
+        }
+        return { label: d, sale: base - amt, saleHigh: null, pct: null, isRange: false };
       }
-      return { label: d, sale: null, pct: null };
+      return { label: d, sale: null, saleHigh: null, pct: null, isRange: !!range };
     }
     function priceHtml(price, discount) {
       var p = String(price || '').trim();
-      // Price ranges (e.g. Rs. 17,500-35,000) — show as-is, no calculated sale price
-      if (/\d\s*[-–—to]+\s*\d/i.test(p) || (p.match(/\d/g) || []).length > 6 && p.indexOf('-') !== -1) {
-        return '<span class="price-main">' + (p || 'Price on request') + '</span>';
-      }
+      if (!p) return '<span class="price-main">Price on request</span>';
       var info = parseDiscountInfo(discount, price);
       if (!info || info.sale == null) {
-        return '<span class="price-main">' + (price || 'Price on request') + '</span>';
+        return '<span class="price-main">' + p + '</span>';
       }
-      return '<span class="price-was">' + (price || '') + '</span> ' +
+      if (info.isRange && info.saleHigh != null) {
+        return '<span class="price-was">' + p + '</span> ' +
+          '<span class="price-now">' + formatRsRange(info.sale, info.saleHigh) + '</span>';
+      }
+      return '<span class="price-was">' + p + '</span> ' +
         '<span class="price-now">' + formatRs(info.sale) + '</span>';
     }
     function applyPriceDisplay(priceEl, discountEl, price, discount) {
       if (!priceEl) return;
       var p = String(price || '').trim();
-      var isRange = /\d\s*[-–—to]+\s*\d/i.test(p);
-      if (isRange) {
-        priceEl.textContent = p || 'Price on request';
-        if (discountEl) {
-          if (discount) {
-            var lab = String(discount).trim();
-            if (/^\d+(\.\d+)?$/.test(lab)) lab = lab + '%';
-            if (lab && lab.toUpperCase().indexOf('OFF') === -1) lab = lab + (/%/.test(lab) ? ' OFF' : '');
-            discountEl.textContent = lab;
-            discountEl.classList.remove('hidden');
-          } else discountEl.classList.add('hidden');
-        }
-        return;
-      }
       var info = parseDiscountInfo(discount, price);
       if (info && info.sale != null) {
-        priceEl.innerHTML = '<span class="price-was">' + (price || '') + '</span> <span class="price-now">' + formatRs(info.sale) + '</span>';
+        if (info.isRange && info.saleHigh != null) {
+          priceEl.innerHTML = '<span class="price-was">' + p + '</span> <span class="price-now">' + formatRsRange(info.sale, info.saleHigh) + '</span>';
+        } else {
+          priceEl.innerHTML = '<span class="price-was">' + p + '</span> <span class="price-now">' + formatRs(info.sale) + '</span>';
+        }
         if (discountEl) {
-          discountEl.textContent = (info.label || '') + (String(info.label).indexOf('%') >= 0 || info.pct ? ' OFF' : '');
+          var lab = info.label || '';
+          if (lab && (String(lab).indexOf('%') >= 0 || info.pct) && lab.toUpperCase().indexOf('OFF') === -1) lab = lab + ' OFF';
+          else if (lab && lab.toUpperCase().indexOf('OFF') === -1 && !info.pct) lab = lab + ' OFF';
+          discountEl.textContent = lab;
           discountEl.classList.remove('hidden');
         }
       } else {
-        priceEl.textContent = price || 'Price on request';
+        priceEl.textContent = p || 'Price on request';
         if (discountEl) {
-          if (discount) { discountEl.textContent = discount; discountEl.classList.remove('hidden'); }
-          else { discountEl.classList.add('hidden'); }
+          if (discount) {
+            var lab2 = String(discount).trim();
+            if (/^\d+(\.\d+)?$/.test(lab2)) lab2 = lab2 + '%';
+            if (lab2 && lab2.toUpperCase().indexOf('OFF') === -1) lab2 = lab2 + (/%/.test(lab2) ? ' OFF' : '');
+            discountEl.textContent = lab2;
+            discountEl.classList.remove('hidden');
+          } else discountEl.classList.add('hidden');
         }
       }
     }
+
 
     function isOutOfStock(p) {
       var s = String((p && p.stock) || '').toLowerCase().replace(/[_-]+/g, ' ').trim();
@@ -1548,18 +1593,101 @@
     }
 
     
+    function productMatchesQuery(p, q) {
+      if (!q) return true;
+      const name = (p.name || "").toLowerCase();
+      const desc = (p.description || "").toLowerCase();
+      const details = (p.details || "").toLowerCase();
+      let cats = "";
+      try {
+        if (typeof productCategories === "function") cats = productCategories(p).join(" ").toLowerCase();
+        else if (Array.isArray(p.category)) cats = p.category.join(" ").toLowerCase();
+        else cats = String(p.category || "").toLowerCase();
+      } catch (e) {
+        cats = String(p.category || "").toLowerCase();
+      }
+      return name.indexOf(q) !== -1 || desc.indexOf(q) !== -1 || details.indexOf(q) !== -1 || cats.indexOf(q) !== -1;
+    }
+
+    function filterProductsByQuery(query) {
+      const q = (query || "").toLowerCase().trim();
+      if (!q) return allProducts.slice();
+      return allProducts.filter(function(p) { return productMatchesQuery(p, q); });
+    }
+
+    function hideSearchSuggest() {
+      const box = document.getElementById("search-suggest");
+      if (box) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+      }
+    }
+
+    function renderSearchSuggest(query) {
+      const box = document.getElementById("search-suggest");
+      if (!box) return;
+      const q = (query || "").toLowerCase().trim();
+      if (!q || q.length < 1) {
+        hideSearchSuggest();
+        return;
+      }
+      const full = window.__productsFull || allProducts;
+      const matches = filterProductsByQuery(q).slice(0, 8);
+      if (!matches.length) {
+        box.innerHTML = '<div class="px-4 py-3 text-sm text-gray-500">No products match “' +
+          String(query).replace(/</g, "&lt;") + '”</div>';
+        box.classList.remove("hidden");
+        return;
+      }
+      box.innerHTML = matches.map(function(p) {
+        const id = (typeof p._i === "number") ? p._i : full.indexOf(p);
+        const href = productUrl(full, id >= 0 ? id : 0);
+        const name = String(p.name || "").replace(/</g, "&lt;");
+        const price = String(p.price || "").replace(/</g, "&lt;");
+        const img = p.image
+          ? '<img src="' + String(p.image).replace(/"/g, "") + '" alt="" class="w-11 h-11 object-contain rounded-lg bg-white border border-beige-100">'
+          : '<div class="w-11 h-11 rounded-lg bg-beige-100 flex items-center justify-center text-sm">📦</div>';
+        return '<a href="' + href + '" class="flex items-center gap-3 px-3 py-2.5 hover:bg-beige-50 transition text-left" role="option">' +
+          img +
+          '<span class="min-w-0 flex-1">' +
+            '<span class="block text-sm font-medium text-primary-900 truncate">' + name + '</span>' +
+            '<span class="block text-xs text-primary-700">' + price + '</span>' +
+          '</span></a>';
+      }).join("") +
+      '<button type="button" onclick="runProductSearch()" class="w-full text-left px-4 py-2.5 text-sm font-semibold text-primary-900 bg-beige-50 hover:bg-beige-100 border-t border-beige-100">See all results for “' +
+        String(query).replace(/</g, "&lt;") + '”</button>';
+      box.classList.remove("hidden");
+    }
+
+    function onSearchInput(value) {
+      renderSearchSuggest(value);
+    }
+
+    function onSearchKeydown(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runProductSearch();
+      } else if (e.key === "Escape") {
+        hideSearchSuggest();
+      }
+    }
+
+    function runProductSearch() {
+      const input = document.getElementById("product-search");
+      const query = input ? input.value : "";
+      searchProducts(query);
+      hideSearchSuggest();
+      if (input) input.blur();
+    }
+
     function searchProducts(query) {
       const q = (query || "").toLowerCase().trim();
       if (!q) {
         showAllProducts();
+        hideSearchSuggest();
         return;
       }
-      const filtered = allProducts.filter(p => {
-        const name = (p.name || "").toLowerCase();
-        const desc = (p.description || "").toLowerCase();
-        const cat = (p.category || "").toLowerCase();
-        return name.includes(q) || desc.includes(q) || cat.includes(q);
-      });
+      const filtered = filterProductsByQuery(q);
       renderProducts(filtered);
       const info = document.getElementById("category-filter-info");
       const active = document.getElementById("active-category");
@@ -1567,7 +1695,8 @@
         active.textContent = 'Search: "' + query + '"';
         info.classList.remove("hidden");
       }
-      document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const productsEl = document.getElementById("products");
+      if (productsEl) productsEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function showAllProducts() {
@@ -1575,6 +1704,11 @@
       const info = document.getElementById("category-filter-info");
       if (info) info.classList.add("hidden");
     }
+
+    document.addEventListener("click", function(e) {
+      const wrap = document.getElementById("search-wrap");
+      if (wrap && !wrap.contains(e.target)) hideSearchSuggest();
+    });
 
 
     document.querySelectorAll('.cat-show-more').forEach(function(btn) {
@@ -1853,7 +1987,7 @@
         <h2 id="modal-name" class="font-display text-2xl md:text-3xl text-primary-900 mb-2"></h2>
         <div class="flex items-center gap-2 mb-2">
           <p id="modal-price" class="font-semibold text-primary-800 text-lg"></p>
-          <span id="modal-discount" class="hidden text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full"></span>
+          <span id="modal-discount" class="hidden text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full"></span>
         </div>
         <p id="modal-stock" class="text-sm mb-4"></p>
         <p id="modal-description" class="text-gray-600 text-sm mb-4"></p>

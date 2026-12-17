@@ -221,6 +221,72 @@
     function oosBadge(p) {
       return isOutOfStock(p) ? '<span class="oos-badge">OUT OF STOCK</span>' : '';
     }
+
+    function parsePriceNumber(str) {
+      if (str == null || str === '') return null;
+      var s = String(str).replace(/,/g, '').replace(/[^\d.]/g, ' ');
+      var m = s.match(/(\d+(?:\.\d+)?)/);
+      return m ? parseFloat(m[1]) : null;
+    }
+    function parsePriceRange(str) {
+      if (str == null || str === '') return null;
+      var s = String(str).replace(/,/g, ' ');
+      var nums = s.match(/\d+(?:\.\d+)?/g);
+      if (!nums || nums.length < 2) return null;
+      if (!/[-–—]|(\s+to\s+)/i.test(String(str))) return null;
+      var a = parseFloat(nums[0]), b = parseFloat(nums[1]);
+      if (isNaN(a) || isNaN(b)) return null;
+      return { low: Math.min(a, b), high: Math.max(a, b) };
+    }
+    function formatRs(n) {
+      if (n == null || isNaN(n)) return '';
+      return 'Rs. ' + Math.round(n).toLocaleString('en-LK');
+    }
+    function formatRsRange(low, high) {
+      return formatRs(low) + '-' + Math.round(high).toLocaleString('en-LK');
+    }
+    function parseDiscountInfo(discount, basePrice) {
+      if (!discount) return null;
+      var d = String(discount).trim();
+      var range = parsePriceRange(basePrice);
+      var base = range ? range.low : parsePriceNumber(basePrice);
+      if (base == null) return { label: d, sale: null, saleHigh: null, pct: null, isRange: false };
+      var pct = null;
+      var pctM = d.match(/(\d+(?:\.\d+)?)\s*%/);
+      if (pctM) pct = parseFloat(pctM[1]);
+      else {
+        var onlyNum = d.match(/^(\d+(?:\.\d+)?)$/);
+        if (onlyNum) {
+          var pct2 = parseFloat(onlyNum[1]);
+          if (pct2 > 0 && pct2 <= 100) pct = pct2;
+        }
+      }
+      if (pct != null) {
+        if (range) return { label: pct + '%', sale: range.low * (1 - pct / 100), saleHigh: range.high * (1 - pct / 100), pct: pct, isRange: true };
+        return { label: pct + '%', sale: base * (1 - pct / 100), saleHigh: null, pct: pct, isRange: false };
+      }
+      return { label: d, sale: null, saleHigh: null, pct: null, isRange: !!range };
+    }
+    function priceHtml(price, discount) {
+      var p = String(price || '').trim();
+      if (!p) return '<span>Price on request</span>';
+      var info = parseDiscountInfo(discount, price);
+      if (!info || info.sale == null) return '<span>' + p + '</span>';
+      if (info.isRange && info.saleHigh != null) {
+        return '<span style="text-decoration:line-through;color:#9ca3af;font-weight:500;margin-right:0.35rem">' + p + '</span> ' +
+          '<span style="color:#15803d;font-weight:700">' + formatRsRange(info.sale, info.saleHigh) + '</span>';
+      }
+      return '<span style="text-decoration:line-through;color:#9ca3af;font-weight:500;margin-right:0.35rem">' + p + '</span> ' +
+        '<span style="color:#15803d;font-weight:700">' + formatRs(info.sale) + '</span>';
+    }
+    function discountBadgeLabel(discount) {
+      if (!discount) return '';
+      var d = String(discount).trim();
+      if (/%\s*$/.test(d) || /^\d+(\.\d+)?$/.test(d)) return d.replace(/%/g,'').trim() + '% OFF';
+      if (/off/i.test(d)) return d.toUpperCase();
+      return d.toUpperCase() + ' OFF';
+    }
+
     function renderGrid(list) {
       var grid = document.getElementById('grid');
       var empty = document.getElementById('empty');
@@ -235,13 +301,13 @@
         var img = p.image
           ? '<img src="' + p.image + '" alt="' + (p.name || '') + '" class="w-full h-full object-contain">'
           : '<span class="text-3xl sm:text-5xl opacity-40">📦</span>';
-        var disc = p.discount ? '<span class="text-[10px] sm:text-xs bg-red-100 text-red-700 px-1.5 py-0.5 rounded-full">' + p.discount + '</span>' : '';
+        var disc = p.discount ? '<span class="text-[10px] sm:text-xs bg-green-100 text-green-800 px-1.5 py-0.5 rounded-full">' + discountBadgeLabel(p.discount) + '</span>' : '';
         var stockClass = p.stock === 'Out of Stock' ? 'text-red-600' : 'text-green-600';
         return '<a href="' + productUrl(window.__allProductsFull || window.__allProducts || [], p._i) + '" class="bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition block">' +
           '<div class="aspect-square bg-white overflow-hidden relative">' + oosBadge(p) + img + '</div>' +
           '<div class="p-2.5 sm:p-4">' +
             '<h3 class="font-display text-sm sm:text-lg text-primary-900 mb-1 line-clamp-2 leading-snug">' + (p.name || '') + '</h3>' +
-            '<p class="font-semibold text-primary-800 text-sm sm:text-base">' + (p.price || 'Price on request') + '</p>' +
+            '<p class="font-semibold text-primary-800 text-sm sm:text-base">' + priceHtml(p.price, p.discount) + '</p>' +
             (disc ? '<div class="mt-1">' + disc + '</div>' : '') +
           '</div></a>';
       }).join('');
