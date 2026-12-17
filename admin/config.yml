@@ -19,8 +19,19 @@ collections:
     slug: "{{slug}}"
     extension: "json"
     format: "json"
-    sortable_fields: ["name", "category"]
-    summary: "{{name}} — {{category}}"
+    sortable_fields:
+      - name
+      - category
+      - price
+      - { field: "visible", label: "Visible on Website", default_sort: desc }
+      - { field: "stock", label: "Stock Status" }
+    table_columns:
+      - _summary
+      - price
+      - stock
+      - visible
+    # |STOCK:...| and |VIS:...| are parsed by admin/index.html into OOS / V OFF badges
+    summary: "{{name}} — {{price}} |STOCK:{{stock}}| |VIS:{{visible}}| — {{category}}"
     fields:
       - { label: "Product Name", name: "name", widget: "string" }
       - label: "Categories (saved)"
