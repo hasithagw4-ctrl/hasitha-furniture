@@ -2,7 +2,8 @@
   "name": "Mitshu Non-Stick Frying Pan with Spatula",
   "category": [
     "Cookware",
-    "Kitchen"
+    "Kitchen",
+    "Other Furniture"
   ],
   "cat1": "",
   "cat2": "",
@@ -34,6 +35,7 @@
   "variant_attr2_values": "Black, Marble",
   "variant_attr3_name": "",
   "variant_attr3_values": "",
+  "variant_custom_details": "No",
   "variants": [
     {
       "sku": "MFP-2318",
@@ -43,7 +45,10 @@
       "price": "Rs. 2,390",
       "stock": "In Stock",
       "image": "",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "MPF-2320",
@@ -53,7 +58,10 @@
       "price": "Rs. 2,490",
       "stock": "In Stock",
       "image": "",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "MFP-2322",
@@ -63,7 +71,10 @@
       "price": "Rs. 2,790",
       "stock": "In Stock",
       "image": "",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "MFP-2324",
@@ -73,7 +84,10 @@
       "price": "Rs. 3,190",
       "stock": "In Stock",
       "image": "",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "MFP-2326",
@@ -83,7 +97,10 @@
       "price": "Rs. 3,890",
       "stock": "In Stock",
       "image": "",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "MFP-2023",
@@ -93,7 +110,10 @@
       "price": "Rs. 2,890",
       "stock": "In Stock",
       "image": "",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     }
   ],
   "whatsapp": "Hi, I'm interested in this product"
