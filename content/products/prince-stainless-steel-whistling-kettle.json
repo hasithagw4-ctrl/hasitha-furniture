@@ -2,7 +2,8 @@
   "name": "Prince Stainless Steel Whistling Kettle",
   "category": [
     "Cookware",
-    "Kitchen"
+    "Kitchen",
+    "Other"
   ],
   "cat1": "",
   "cat2": "",
@@ -32,6 +33,7 @@
   "variant_attr2_values": "",
   "variant_attr3_name": "",
   "variant_attr3_values": "",
+  "variant_custom_details": "No",
   "variants": [
     {
       "sku": "AXSS-120",
@@ -41,7 +43,10 @@
       "price": "Rs. 2,290",
       "stock": "In Stock",
       "image": "",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "AXSS-170",
@@ -51,7 +56,10 @@
       "price": "Rs. 2,790",
       "stock": "In Stock",
       "image": "",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "AXSS-200",
@@ -61,7 +69,10 @@
       "price": "Rs. 2,990",
       "stock": "In Stock",
       "image": "",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "AXSS-250",
@@ -71,7 +82,10 @@
       "price": "Rs. 3,290",
       "stock": "In Stock",
       "image": "",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "AXSS-300",
@@ -81,7 +95,10 @@
       "price": "Rs. 3,590",
       "stock": "In Stock",
       "image": "",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     }
   ],
   "whatsapp": "Hi, I'm interested in this product"
