@@ -324,11 +324,19 @@
       50% { transform: scale(1.05); }
     }
     
-    /* Hero with nature image + walnut overlay (lighter) */
+    /* Hero — image from Admin (data/hero.json); fallback solid walnut */
     .hero-gradient {
-      background:
+      background-color: #3D2914;
+      background-image:
+        linear-gradient(135deg, rgba(61, 41, 20, 0.58) 0%, rgba(61, 41, 20, 0.52) 50%, rgba(72, 55, 32, 0.55) 100%);
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+    .hero-gradient.has-photo {
+      background-image:
         linear-gradient(135deg, rgba(61, 41, 20, 0.58) 0%, rgba(61, 41, 20, 0.52) 50%, rgba(72, 55, 32, 0.55) 100%),
-        url('/images/hero-bg.jpg') center center / cover no-repeat;
+        var(--hero-image, none);
     }
     
     /* Category image placeholder */
@@ -1946,6 +1954,38 @@
     let slideTimer = null;
     let slideItems = [];
 
+
+    async function loadHero() {
+      try {
+        var home = document.getElementById('home');
+        if (!home) return;
+        var res = await fetch('/data/hero.json?t=' + Date.now());
+        if (!res.ok) {
+          // default: keep classic photo if file missing
+          home.style.setProperty('--hero-image', "url('/images/hero-bg.jpg')");
+          home.classList.add('has-photo');
+          return;
+        }
+        var data = await res.json();
+        var visible = data.visible === 'Yes' || data.visible === true || data.visible === 'true';
+        var img = (data.image || '').trim();
+        if (visible && img) {
+          home.style.setProperty('--hero-image', "url('" + img.replace(/'/g, "\\'") + "')");
+          home.classList.add('has-photo');
+        } else {
+          home.style.removeProperty('--hero-image');
+          home.classList.remove('has-photo');
+        }
+      } catch (e) {
+        console.error(e);
+        var home2 = document.getElementById('home');
+        if (home2) {
+          home2.style.setProperty('--hero-image', "url('/images/hero-bg.jpg')");
+          home2.classList.add('has-photo');
+        }
+      }
+    }
+
     async function loadSlideshow() {
       try {
         const res = await fetch('/data/slides.json');
@@ -2017,6 +2057,7 @@
       }
     }
 
+    loadHero();
     loadFeatured();
     loadSlideshow();
 
