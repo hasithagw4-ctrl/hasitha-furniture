@@ -194,3 +194,23 @@ collections:
               - { label: "Visible", name: "visible", widget: "select", options: ["Yes", "No"], default: "Yes", required: true }
               - { label: "Publish Date", name: "publish_date", widget: "datetime", required: false }
               - { label: "End Date", name: "end_date", widget: "datetime", required: false }
+
+  - name: "hero"
+    label: "Homepage Hero Photo"
+    files:
+      - name: "hero"
+        label: "Top hero background"
+        file: "data/hero.json"
+        fields:
+          - label: "Show photo"
+            name: "visible"
+            widget: "select"
+            options: ["Yes", "No"]
+            default: "Yes"
+            required: true
+            hint: "No = solid brown background only (photo removed). Yes = show the photo below."
+          - label: "Hero photo"
+            name: "image"
+            widget: "image"
+            required: false
+            hint: "Upload a wide landscape photo. Leave empty and Show photo = Yes to use the default image."
