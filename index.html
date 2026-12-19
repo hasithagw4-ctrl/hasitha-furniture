@@ -1576,17 +1576,45 @@
         else if (isElectronicsProduct(p)) elec.push(p);
         else furn.push(p);
       });
-      // Wooden items first within Furniture
+      // Related products together (same type), wooden first within each type
+      var TYPE_ORDER = [
+        'Wardrobes', 'Display Cupboards', 'Sofas', 'Beds', 'Mattresses',
+        'Dining Sets', 'Dining Tables', 'Dining Chairs', 'Veranda Chairs',
+        'Coffee Tables', 'TV Stands', 'Wall Units', 'Shoe Racks', 'Drawer Cupboards',
+        'Desks', 'Office Furniture', 'Dressing Tables', 'Towel Racks',
+        'Plastic Items', 'Other Furniture'
+      ];
       function isWoodenProduct(p) {
         var cats = productCategories(p).map(function(c) { return String(c).toLowerCase(); });
         return cats.indexOf('wooden') !== -1 || cats.indexOf('wood') !== -1;
       }
-      furn.sort(function(a, b) {
-        var aw = isWoodenProduct(a) ? 0 : 1;
-        var bw = isWoodenProduct(b) ? 0 : 1;
-        if (aw !== bw) return aw - bw;
-        return 0;
-      });
+      function primaryType(p) {
+        var cats = productCategories(p);
+        var lower = cats.map(function(c) { return String(c).toLowerCase(); });
+        for (var i = 0; i < TYPE_ORDER.length; i++) {
+          if (lower.indexOf(TYPE_ORDER[i].toLowerCase()) !== -1) return i;
+        }
+        // fallback: first non-material / non-room tag
+        var skip = { wooden:1, wood:1, melamine:1, steel:1, 'living room':1, bedroom:1, kitchen:1, bathroom:1, study:1, laundry:1 };
+        for (var j = 0; j < cats.length; j++) {
+          var k = String(cats[j]).toLowerCase().trim();
+          if (k && !skip[k]) return 100 + j;
+        }
+        return 999;
+      }
+      function sortRelated(list) {
+        list.sort(function(a, b) {
+          var ta = primaryType(a), tb = primaryType(b);
+          if (ta !== tb) return ta - tb;
+          var aw = isWoodenProduct(a) ? 0 : 1;
+          var bw = isWoodenProduct(b) ? 0 : 1;
+          if (aw !== bw) return aw - bw;
+          return (a._i || 0) - (b._i || 0);
+        });
+      }
+      sortRelated(furn);
+      sortRelated(elec);
+      sortRelated(other);
       var html = '';
       if (furn.length) {
         html += '<div class="col-span-full mb-2 mt-2"><h3 class="font-display text-xl md:text-2xl text-primary-900">Furniture</h3></div>';
