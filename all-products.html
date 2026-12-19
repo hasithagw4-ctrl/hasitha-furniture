@@ -308,7 +308,7 @@
     var allProducts = [];
 
     var electronicsCats = ['Electronics','Televisions','Refrigerators','Washing Machines','Ovens','Blenders','Mixer Grinders','Kettles','Irons','Kettles & Irons','Pressure Washers','Fans','Vacuum Cleaners','Rice Cookers','Party Boxes','Sound Systems & Radios','Lights & Bulbs','Other Electronics'];
-    var furnitureCats = ['Sofas','Beds','Wardrobes','Dressing Tables','Dining Tables','Dining Chairs','Dining Sets','Veranda Chairs','Office Furniture','Mattresses','Wall Units','Coffee Tables','TV Stands','Display Cupboards','Shoe Racks','Drawer Cupboards','Desks','Study','Laundry','Baby Items','Bathroom','Towel Racks','Melamine','Wood','Wooden','Steel','Other Furniture','Plastic Items','Gift Items','Living Room','Bedroom','Kitchen','Cookware'];
+    var furnitureCats = ['Sofas','Beds','Wardrobes','Dressing Tables','Dining Tables','Dining Chairs','Dining Sets','Veranda Chairs','Office Furniture','Mattresses','Wall Units','Coffee Tables','TV Stands','Display Cupboards','Shoe Racks','Drawer Cupboards','Desks','Study','Laundry','Baby Items','Bathroom','Towel Racks','Melamine','Wood','Wooden','Steel','Other Furniture','Plastic Items','Gift Items','Living Room','Bedroom','Kitchen'];
 
     
     function slugifyName(name) {
@@ -579,8 +579,18 @@
       var plasticCats = ['Plastic Items'];
       var steelCats = ['Steel'];
 
+      // 0) Explicit Other / Others category → Others section
+      list.forEach(function(p) {
+        var cats = productCategories(p).map(function(c) { return String(c).toLowerCase().trim(); });
+        if (cats.indexOf('other') !== -1 || cats.indexOf('others') !== -1) {
+          other.push(p);
+          used[p._i] = true;
+        }
+      });
+
       // 1) Electronics
       list.forEach(function(p) {
+        if (used[p._i]) return;
         if (inAny(p, electronicsCats)) {
           electronics.push(p);
           used[p._i] = true;
@@ -655,7 +665,7 @@
       }
 
       html += section('Electronics', electronics, false);
-      html += section('Other', other, false);
+      html += section('Others', other, false);
 
       document.getElementById('content').innerHTML = html
         ? html

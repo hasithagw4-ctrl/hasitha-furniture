@@ -1396,6 +1396,11 @@
       var cats = productCategories(p).map(function(c) { return String(c).toLowerCase(); });
       return homeElectronicsCats.some(function(c) { return cats.indexOf(String(c).toLowerCase()) !== -1; });
     }
+    function isOthersProduct(p) {
+      // Explicit "Other" / "Others" only — not "Other Furniture" / "Other Electronics"
+      var cats = productCategories(p).map(function(c) { return String(c).toLowerCase().trim(); });
+      return cats.indexOf('other') !== -1 || cats.indexOf('others') !== -1;
+    }
 
 
     
@@ -1562,12 +1567,13 @@
           '</div><div class="meta"><h3>' + (p.name || '') + '</h3>' +
           '<p class="price">' + priceHtml(p.price, p.discount) + '</p></div></a>';
       }
-      // Group: Furniture first, then Electronics (no random mix)
+      // Group: Furniture, Electronics, Others
       var furn = [];
       var elec = [];
       var other = [];
       products.forEach(function(p) {
-        if (isElectronicsProduct(p)) elec.push(p);
+        if (isOthersProduct(p)) other.push(p);
+        else if (isElectronicsProduct(p)) elec.push(p);
         else furn.push(p);
       });
       // Wooden items first within Furniture
@@ -1589,6 +1595,10 @@
       if (elec.length) {
         html += '<div class="col-span-full mb-2 mt-8"><h3 class="font-display text-xl md:text-2xl text-primary-900">Electronics</h3></div>';
         html += elec.map(card).join('');
+      }
+      if (other.length) {
+        html += '<div class="col-span-full mb-2 mt-8"><h3 class="font-display text-xl md:text-2xl text-primary-900">Others</h3></div>';
+        html += other.map(card).join('');
       }
       grid.innerHTML = html || '<div class="col-span-full text-center text-gray-500 py-10">No products yet.</div>';
     }
