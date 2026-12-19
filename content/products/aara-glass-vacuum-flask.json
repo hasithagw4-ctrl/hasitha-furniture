@@ -2,7 +2,8 @@
   "name": "Aara Glass Vacuum Flask",
   "category": [
     "Kitchen",
-    "Gift Items"
+    "Gift Items",
+    "Other"
   ],
   "cat1": "",
   "cat2": "",
@@ -34,6 +35,7 @@
   "variant_attr2_values": "",
   "variant_attr3_name": "",
   "variant_attr3_values": "",
+  "variant_custom_details": "No",
   "variants": [
     {
       "sku": "AVF-45",
@@ -43,7 +45,10 @@
       "price": "Rs. 1,790",
       "stock": "In Stock",
       "image": "/images/uploads/converted_image (58).jpeg",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "AVF-60",
@@ -53,7 +58,10 @@
       "price": "Rs. 1,890",
       "stock": "In Stock",
       "image": "/images/uploads/converted_image (59).jpeg",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "AVF-80",
@@ -63,7 +71,10 @@
       "price": "Rs. 2,190",
       "stock": "In Stock",
       "image": "/images/uploads/converted_image (58).jpeg",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "AVF-100",
@@ -73,7 +84,10 @@
       "price": "Rs. 2,390",
       "stock": "In Stock",
       "image": "/images/uploads/converted_image (58).jpeg",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     },
     {
       "sku": "AVF-180",
@@ -83,7 +97,10 @@
       "price": "Rs. 3,190",
       "stock": "In Stock",
       "image": "/images/uploads/converted_image (60).jpeg",
-      "enabled": "Yes"
+      "enabled": "Yes",
+      "description": "",
+      "details": "",
+      "specs_text": ""
     }
   ],
   "whatsapp": "Hi, I'm interested in this product"
